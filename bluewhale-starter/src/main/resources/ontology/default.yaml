@@ -7,8 +7,32 @@ properties:
   - id: contract_amount_threshold
     type: number
     bindsRequired: true
+  - id: deposit_amount
+    type: number
+    bindsRequired: false
+  - id: monthly_rent
+    type: number
+    bindsRequired: false
   - id: review_note
     type: string
     bindsRequired: false
-entityTypes: [Contract, Clause, Party]
-relationTypes: [GOVERNS, REFERENCES, SUPERSEDES]
+entityTypes:
+  - id: Contract
+    properties: [deposit_amount, monthly_rent, deposit_refund_condition]
+  - id: Clause
+  - id: Party
+  - id: Deposit
+relationTypes:
+  - id: GOVERNS
+    domain: Clause
+    range: Contract
+  - id: REFERENCES
+    domain: Clause
+    range: Clause
+  - id: SUPERSEDES
+    domain: Clause
+    range: Clause
+  - id: LEASE_HAS_DEPOSIT
+    domain: Contract
+    range: Deposit
+    maxCardinality: 1

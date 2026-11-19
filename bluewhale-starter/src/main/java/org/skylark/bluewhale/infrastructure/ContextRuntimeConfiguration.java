@@ -5,6 +5,7 @@ import org.skylark.bluewhale.domain.port.ClockPort;
 import org.skylark.bluewhale.domain.port.ConnectorPort;
 import org.skylark.bluewhale.domain.port.OntologyPort;
 import org.skylark.bluewhale.domain.port.ReleasePort;
+import org.skylark.bluewhale.domain.port.RuleEvaluator;
 import org.skylark.bluewhale.domain.port.WikiStorePort;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -62,6 +63,11 @@ public class ContextRuntimeConfiguration {
     public WikiStorePort wikiStorePort(
             @Value("${bluewhale.wiki.repo-dir:./data/wiki}") String repoDir) {
         return new GitWikiStoreAdapter(java.nio.file.Path.of(repoDir));
+    }
+
+    @Bean
+    public RuleEvaluator ruleEvaluator() {
+        return new SpelRuleEvaluator();
     }
 
     @Bean

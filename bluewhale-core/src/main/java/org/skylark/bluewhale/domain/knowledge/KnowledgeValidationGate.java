@@ -1,6 +1,8 @@
 package org.skylark.bluewhale.domain.knowledge;
 
 import org.skylark.bluewhale.domain.ontology.OntologySchema;
+import org.skylark.bluewhale.domain.ontology.PropertyDef;
+import org.skylark.bluewhale.domain.ontology.RelationType;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -61,5 +63,47 @@ public final class KnowledgeValidationGate {
                 .filter(entry -> entry.getValue().size() > 1)
                 .map(Map.Entry::getKey)
                 .findFirst();
+    }
+
+    public GateReport validateEntityType(String entityType) {
+        if (entityType == null || !ontology.hasEntityType(entityType)) {
+            return GateReport.of(ValidationOutcome.REJECT, List.of("entity type not defined: " + entityType));
+        }
+        return GateReport.accept();
+    }
+
+    public GateReport validateRelation(String relationType, String fromType, String toType) {
+        Optional<RelationType> relation = ontology.relationType(relationType);
+        if (relation.isEmpty()) {
+            return GateReport.of(ValidationOutcome.REJECT, List.of("relation type not defined: " + relationType));
+        }
+        List<String> reasons = new ArrayList<>();
+        String domain = relation.get().domain();
+        String range = relation.get().range();
+        if (domain != null && !ontology.isSubtypeOf(fromType, domain)) {
+            reasons.add("domain mismatch: " + fromType + " is not a subtype of " + domain);
+        }
+        if (range != null && !ontology.isSubtypeOf(toType, range)) {
+            reasons.add("range mismatch: " + toType + " is not a subtype of " + range);
+        }
+        return reasons.isEmpty() ? GateReport.accept() : GateReport.of(ValidationOutcome.REJECT, reasons);
+    }
+
+    public GateReport validatePropertyValue(String propertyId, String value) {
+        Optional<PropertyDef> property = ontology.property(propertyId);
+        if (property.isEmpty()) {
+            return GateReport.of(ValidationOutcome.REJECT, List.of("property not defined: " + propertyId));
+        }
+        if (!property.get().allows(value)) {
+            return GateReport.of(ValidationOutcome.REJECT, List.of("value not allowed for property: " + propertyId));
+        }
+        if ("number".equals(property.get().type())) {
+            try {
+                Double.parseDouble(value);
+            } catch (NumberFormatException | NullPointerException e) {
+                return GateReport.of(ValidationOutcome.REJECT, List.of("value is not a number: " + value));
+            }
+        }
+        return GateReport.accept();
     }
 }

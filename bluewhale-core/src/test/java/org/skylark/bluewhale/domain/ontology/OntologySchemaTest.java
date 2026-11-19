@@ -15,7 +15,8 @@ class OntologySchemaTest {
         return new OntologySchema("1.0", List.of(
                 new PropertyDef("deposit_refund_condition", "enum", List.of("normal", "breach"), true),
                 new PropertyDef("review_note", "string", List.of(), false)),
-                List.of("Contract"), List.of("GOVERNS"));
+                List.of(new EntityType("Contract", null, List.of())),
+                List.of(new RelationType("GOVERNS", null, null, null)));
     }
 
     @Test

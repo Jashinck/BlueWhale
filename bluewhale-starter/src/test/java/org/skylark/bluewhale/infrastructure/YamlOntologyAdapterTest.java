@@ -19,8 +19,13 @@ class YamlOntologyAdapterTest {
                 type: enum
                 values: [normal, breach, mutual]
                 bindsRequired: true
-            entityTypes: [Contract, Clause]
-            relationTypes: [GOVERNS]
+            entityTypes:
+              - id: Contract
+              - id: Clause
+            relationTypes:
+              - id: GOVERNS
+                domain: Clause
+                range: Contract
             """;
 
     @Test
