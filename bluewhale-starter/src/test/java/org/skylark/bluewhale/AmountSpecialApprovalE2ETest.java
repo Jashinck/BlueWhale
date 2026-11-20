@@ -23,20 +23,20 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class DepositSpecialApprovalE2ETest {
+class AmountSpecialApprovalE2ETest {
 
     private static final Scope SCOPE = Scope.of("acme", "ws-1", null, null, null, null);
-    private static final Set<String> PROPS = Set.of("deposit_amount", "monthly_rent");
+    private static final Set<String> PROPS = Set.of("claim_amount", "baseline_amount");
 
     private EvaluateKnowledgeUseCase evaluateKnowledge;
 
     @BeforeEach
     void setUp() {
         InMemoryRuleRepository ruleRepository = new InMemoryRuleRepository();
-        ruleRepository.save(new Rule(UnitId.generate(), "deposit_amount",
-                "#deposit_amount > 2 * #monthly_rent", RuleAction.SPECIAL_APPROVAL, "HIGH",
-                EvidenceGrade.SOURCE, List.of("deposit_amount", "monthly_rent"), "v1",
-                "deposit_cap.md", RuleState.ACTIVE));
+        ruleRepository.save(new Rule(UnitId.generate(), "claim_amount",
+                "#claim_amount > 2 * #baseline_amount", RuleAction.SPECIAL_APPROVAL, "HIGH",
+                EvidenceGrade.SOURCE, List.of("claim_amount", "baseline_amount"), "v1",
+                "amount_cap.md", RuleState.ACTIVE));
         SpelRuleEvaluator evaluator = new SpelRuleEvaluator();
         EvaluateRulesUseCase evaluateRules = new EvaluateRulesUseCase(evaluator);
         ResolveByPropertyUseCase resolveByProperty = new ResolveByPropertyUseCase(ruleRepository, () -> "rel-1");
@@ -44,18 +44,18 @@ class DepositSpecialApprovalE2ETest {
     }
 
     @Test
-    void depositOverTwoMonthsRentTriggersSpecialApproval() {
+    void amountOverTwoTimesBaselineTriggersSpecialApproval() {
         List<RuleResult> triggered = evaluateKnowledge.evaluate(
-                FactSet.of(Map.of("deposit_amount", 15000.0, "monthly_rent", 6000.0)), PROPS, SCOPE);
+                FactSet.of(Map.of("claim_amount", 15000.0, "baseline_amount", 6000.0)), PROPS, SCOPE);
         assertEquals(1, triggered.size());
         assertTrue(triggered.get(0).triggered());
-        assertEquals("deposit_cap.md", triggered.get(0).citation());
+        assertEquals("amount_cap.md", triggered.get(0).citation());
     }
 
     @Test
-    void depositWithinCapDoesNotTrigger() {
+    void amountWithinCapDoesNotTrigger() {
         List<RuleResult> triggered = evaluateKnowledge.evaluate(
-                FactSet.of(Map.of("deposit_amount", 10000.0, "monthly_rent", 6000.0)), PROPS, SCOPE);
+                FactSet.of(Map.of("claim_amount", 10000.0, "baseline_amount", 6000.0)), PROPS, SCOPE);
         assertTrue(triggered.isEmpty());
     }
 }

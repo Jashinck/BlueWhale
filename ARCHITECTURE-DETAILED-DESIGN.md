@@ -213,7 +213,7 @@ void RecordFeedbackUseCase.record(FeedbackBatch b);   // nCited/nAdopted/nCorrec
   ],
   "omitted": [ { "unitId": "u-9", "reason": "BUDGET_EXCEEDED", "recoverable": true } ],
   "notes": [ { "unitId": "u-12", "reason": "CONFLICT_UNRESOLVED", "conflictWith": "u-31" } ],
-  "requiredFacts": [ { "fact": "合同总额口径", "policy": "PENDING_VERIFICATION" } ],
+  "requiredFacts": [ { "fact": "总额口径", "policy": "PENDING_VERIFICATION" } ],
   "cost": { "tokens": 1840, "retrievalLlmCalls": 0, "p95Ms": 210 }
 }
 ```
@@ -480,7 +480,7 @@ Caller → 上下文供给 → Index → Store → Feedback 五条生命线；�
 | # | 决策 | 影响 | 状态 / 期限 |
 |---|---|---|---|
 | 抽取技术栈 | 默认 Java，复用 Langur 模型矩阵 抽取/嵌入模型/重排/调和模型/推理模型 与 `LlmGateway`；不预设 Python 边车，确有生态必要性且 Java 重写更贵时另行评审 | 统一技术栈与治理，避免过早双栈 | 已定 2026-11-06 |
-| 销毁与合规 | 默认软失效 + 受控 erasure；legal hold 阻断普通擦除；备份按保留期淘汰，恢复后先重放 erasure 墓碑 | 图 10 施工细节确定；hold 适用条件与备份期限仍由法务/合规确认 | 工程方案已定 2026-11-06 |
+| 销毁与合规 | 默认软失效 + 受控 erasure；legal hold 阻断普通擦除；备份按保留期淘汰，恢复后先重放 erasure 墓碑 | 图 10 施工细节确定；hold 适用条件与备份期限仍由合规/合规确认 | 工程方案已定 2026-11-06 |
 | 生命周期进入地基阶段 | 生命周期骨架进入地基阶段：状态机、四时间轴、owner、lineage、事件表及事件写入；自动化策略可后续补齐 | 避免全量迁移与历史事件缺失 | 已定 2026-11-06 |
 | 本体分层 | 本体分为框架内置、领域插件和项目术语表三层；`binds_property` 为发布硬闸门 | 抽取/规范化 校验与 PROPOSED 裁决责任明确 | 已定 2026-11-06 |
 | Schema 载体 | schema 外置 YAML，与 wiki 同仓库版本化；启动校验 + CI 兜底 | 抽取的结构化输出契约可由业务演进 | 已定 2026-11-06 |
@@ -501,7 +501,6 @@ Caller → 上下文供给 → Index → Store → Feedback 五条生命线；�
 知识流程由单向管线改为「提取 → 使用 → 萃取 → 更新」闭环：抽取和规范化输出 WikiPatch（md diff），所有写入经 ChangeRequest 闸门，使用信号经程序归因后回流为变更单草稿，发布前过三层回归闸门。读路径增加 `resolve(by=PROPERTY_SET)`，`ContextBundle` 增加 `releaseId`、`contentHash`、`requiredFacts`。
 
 - 方案与四条不变式：`KNOWLEDGE-CLOSED-LOOP-DESIGN.md`，图 22（`doc/diagrams/22-knowledge-loop.png`）
-- 以外部参考项目对照的缺口分析：`KNOWLEDGE-CLOSED-LOOP-DESIGN.md` 参考项目 Review 附录
 - 决策项 本体分层–知识闭环 与摘要：`CONTEXT-FRAMEWORK-DESIGN.md` 第 12 节、第 15 节
 
 
@@ -1359,7 +1358,7 @@ POST   /ontology/proposals/{id}/decision
 | # | 决策 | 状态 / 期限 |
 |---|---|---|
 | 抽取技术栈 | 默认 Java，复用 Langur 模型矩阵与 `LlmGateway`；不预设 Python 边车，确有生态必要性且 Java 重写更贵时另行评审 | 已定 2026-11-06 |
-| 销毁与合规 | 默认软失效 + 受控 erasure；legal hold 阻断普通擦除；备份按保留期淘汰，恢复后先重放 erasure 墓碑；具体合规参数由法务确认 | 工程方案已定 2026-11-06 |
+| 销毁与合规 | 默认软失效 + 受控 erasure；legal hold 阻断普通擦除；备份按保留期淘汰，恢复后先重放 erasure 墓碑；具体合规参数由合规确认 | 工程方案已定 2026-11-06 |
 | 生命周期进入地基阶段 | 生命周期骨架进入地基阶段，包含状态机、四时间轴、owner、lineage、事件表及事件写入；自动化策略后续补齐 | 已定 2026-11-06 |
 | 本体分层 | 本体分为框架内置、领域插件和项目术语表三层；`binds_property` 为发布硬闸门 | 已定 2026-11-06 |
 | Schema 载体 | schema 外置 YAML，与 wiki 同仓库版本化；启动校验 + CI 兜底 | 已定 2026-11-06 |

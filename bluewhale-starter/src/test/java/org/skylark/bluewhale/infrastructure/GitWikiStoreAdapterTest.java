@@ -25,31 +25,31 @@ class GitWikiStoreAdapterTest {
     @Test
     void writeThenReadRoundTrips() {
         GitWikiStoreAdapter store = new GitWikiStoreAdapter(tempDir.resolve("wiki"));
-        WikiFrontmatter frontmatter = new WikiFrontmatter("deposit_refund_condition", EvidenceGrade.SOURCE,
-                NOW, "lease", "v1", List.of("amount"), List.of("deposit"));
-        WikiPage page = new WikiPage("rules/deposit.md", frontmatter, "# 保证金\n正常退租应退还。", "sha256:input");
+        WikiFrontmatter frontmatter = new WikiFrontmatter("claim_status", EvidenceGrade.SOURCE,
+                NOW, "generic", "v1", List.of("amount"), List.of("amount"));
+        WikiPage page = new WikiPage("rules/amount_cap.md", frontmatter, "# 申报金额\n正常终止应退还。", "sha256:input");
 
         store.write(page);
 
-        assertTrue(store.exists("rules/deposit.md"));
-        WikiPage read = store.read("rules/deposit.md");
-        assertEquals("deposit_refund_condition", read.frontmatter().bindsProperty());
+        assertTrue(store.exists("rules/amount_cap.md"));
+        WikiPage read = store.read("rules/amount_cap.md");
+        assertEquals("claim_status", read.frontmatter().bindsProperty());
         assertEquals(EvidenceGrade.SOURCE, read.frontmatter().grade());
         assertEquals(NOW, read.frontmatter().effectiveFrom());
         assertEquals(List.of("amount"), read.frontmatter().needs());
-        assertEquals("# 保证金\n正常退租应退还。", read.markdown());
+        assertEquals("# 申报金额\n正常终止应退还。", read.markdown());
         assertTrue(read.sourceHash().startsWith("sha256:"));
-        assertEquals(List.of("rules/deposit.md"), store.listPages());
+        assertEquals(List.of("rules/amount_cap.md"), store.listPages());
     }
 
     @Test
     void connectorFetchesFileContent() throws Exception {
         Path source = tempDir.resolve("source.md");
-        Files.writeString(source, "合同文本");
+        Files.writeString(source, "源文档内容");
 
         ConnectorPort.FetchedContent fetched = new FilesystemConnectorAdapter().fetch(source.toString());
 
-        assertEquals("合同文本", fetched.content());
+        assertEquals("源文档内容", fetched.content());
         assertTrue(fetched.contentHash().startsWith("sha256:"));
     }
 }

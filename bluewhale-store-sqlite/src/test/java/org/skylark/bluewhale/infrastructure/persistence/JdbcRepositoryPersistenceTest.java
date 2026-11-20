@@ -165,7 +165,7 @@ class JdbcRepositoryPersistenceTest {
                 new JdbcTemplate(dataSource), new ObjectMapper());
         ChangeRequest draft = ChangeRequest.draft(ChangeRequestType.ADD, "author-1",
                 KnowledgePatch.add(Scope.of("acme", "ws-1", null, null, null, null),
-                        "owner-1", "legal", "policy rule", "policy.md"), NOW);
+                        "owner-1", "compliance", "policy rule", "policy.md"), NOW);
 
         repository.save(draft);
 

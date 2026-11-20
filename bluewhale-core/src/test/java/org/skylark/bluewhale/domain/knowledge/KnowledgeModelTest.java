@@ -64,13 +64,13 @@ class KnowledgeModelTest {
     @Test
     void wikiPatchRequiresDiff() {
         assertThrows(IllegalArgumentException.class, () ->
-                new WikiPatch(WikiPatchType.MODIFY, "rules/deposit.md", " ", "hash", List.of()));
+                new WikiPatch(WikiPatchType.MODIFY, "rules/amount_cap.md", " ", "hash", List.of()));
     }
 
     @Test
     void wikiPageRequiresSourceHash() {
         WikiFrontmatter frontmatter = new WikiFrontmatter("p", EvidenceGrade.SOURCE, NOW, null, "v1", null, null);
         assertThrows(IllegalArgumentException.class, () ->
-                new WikiPage("rules/deposit.md", frontmatter, "# 保证金", " "));
+                new WikiPage("rules/amount_cap.md", frontmatter, "# 申报金额", " "));
     }
 }

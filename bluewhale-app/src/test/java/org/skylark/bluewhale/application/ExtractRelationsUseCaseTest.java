@@ -24,10 +24,10 @@ class ExtractRelationsUseCaseTest {
     private static final Instant NOW = Instant.parse("2026-11-20T08:00:00Z");
     private static final Scope SCOPE = Scope.of("acme", "ws-1", null, null, null, null);
     private static final OntologySchema ONTOLOGY = new OntologySchema("1.0", List.of(),
-            List.of(new EntityType("Contract", null, List.of()),
-                    new EntityType("Deposit", null, List.of()),
+            List.of(new EntityType("Request", null, List.of()),
+                    new EntityType("Item", null, List.of()),
                     new EntityType("Party", null, List.of())),
-            List.of(new RelationType("LEASE_HAS_DEPOSIT", "Contract", "Deposit", 1)));
+            List.of(new RelationType("REQUEST_HAS_ITEM", "Request", "Item", 1)));
 
     private InMemoryRelationFactRepository relationRepository;
     private ExtractRelationsUseCase extract;
@@ -35,13 +35,13 @@ class ExtractRelationsUseCaseTest {
     @BeforeEach
     void setUp() {
         InMemoryEntityRepository entityRepository = new InMemoryEntityRepository();
-        entityRepository.save(new Entity(UnitId.generate(), SCOPE, "Contract", "合同A", List.of(), null, NOW));
-        entityRepository.save(new Entity(UnitId.generate(), SCOPE, "Deposit", "押金D", List.of(), null, NOW));
-        entityRepository.save(new Entity(UnitId.generate(), SCOPE, "Party", "甲方P", List.of(), null, NOW));
+        entityRepository.save(new Entity(UnitId.generate(), SCOPE, "Request", "文档A", List.of(), null, NOW));
+        entityRepository.save(new Entity(UnitId.generate(), SCOPE, "Item", "申报金额D", List.of(), null, NOW));
+        entityRepository.save(new Entity(UnitId.generate(), SCOPE, "Party", "主体AP", List.of(), null, NOW));
         relationRepository = new InMemoryRelationFactRepository();
         RelationExtractionPort port = text -> List.of(
-                new RelationMention("合同A", "押金D", "LEASE_HAS_DEPOSIT", null),
-                new RelationMention("甲方P", "押金D", "LEASE_HAS_DEPOSIT", null));
+                new RelationMention("文档A", "申报金额D", "REQUEST_HAS_ITEM", null),
+                new RelationMention("主体AP", "申报金额D", "REQUEST_HAS_ITEM", null));
         extract = new ExtractRelationsUseCase(port, entityRepository, relationRepository, () -> ONTOLOGY, () -> NOW);
     }
 
@@ -49,7 +49,7 @@ class ExtractRelationsUseCaseTest {
     void validRelationCreatedAndDomainMismatchRejected() {
         List<RelationFact> facts = extract.extract("source text", SCOPE, UnitId.generate());
         assertEquals(1, facts.size());
-        assertEquals("LEASE_HAS_DEPOSIT", facts.get(0).relationType());
+        assertEquals("REQUEST_HAS_ITEM", facts.get(0).relationType());
         assertEquals(1, relationRepository.findByFrom(facts.get(0).fromEntity()).size());
     }
 }

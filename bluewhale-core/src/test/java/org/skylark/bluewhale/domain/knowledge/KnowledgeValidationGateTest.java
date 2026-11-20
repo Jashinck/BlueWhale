@@ -16,14 +16,14 @@ class KnowledgeValidationGateTest {
 
     private static final Instant NOW = Instant.parse("2026-11-12T08:00:00Z");
     private static final OntologySchema ONTOLOGY = new OntologySchema("1.0",
-            List.of(new PropertyDef("deposit_refund_condition", "enum", List.of("normal", "breach"), true)),
+            List.of(new PropertyDef("claim_status", "enum", List.of("normal", "breach"), true)),
             List.of(), List.of());
     private static final KnowledgeValidationGate GATE = new KnowledgeValidationGate(ONTOLOGY);
 
     private static WikiPage page(String bindsProperty) {
-        return new WikiPage("rules/deposit.md",
+        return new WikiPage("rules/amount_cap.md",
                 new WikiFrontmatter(bindsProperty, EvidenceGrade.SOURCE, NOW, null, "v1", null, null),
-                "# 保证金", "hash");
+                "# 申报金额", "hash");
     }
 
     @Test
@@ -38,7 +38,7 @@ class KnowledgeValidationGateTest {
 
     @Test
     void pageWithDefinedPropertyIsAccepted() {
-        assertTrue(GATE.validatePage(page("deposit_refund_condition")).isAccepted());
+        assertTrue(GATE.validatePage(page("claim_status")).isAccepted());
     }
 
     @Test
@@ -49,29 +49,29 @@ class KnowledgeValidationGateTest {
 
     @Test
     void sourceClaimWithUnlocatableSpanIsDowngraded() {
-        Claim claim = Claim.source(UnitId.generate(), "阈值", new EvidenceSpan("policy.md", 0, 999), "deposit_refund_condition");
+        Claim claim = Claim.source(UnitId.generate(), "阈值", new EvidenceSpan("policy.md", 0, 999), "claim_status");
         assertEquals(ValidationOutcome.DOWNGRADE, GATE.validateClaim(claim, "短文本").outcome());
     }
 
     @Test
     void validSourceClaimIsAccepted() {
-        Claim claim = Claim.source(UnitId.generate(), "阈值", new EvidenceSpan("policy.md", 0, 2), "deposit_refund_condition");
+        Claim claim = Claim.source(UnitId.generate(), "阈值", new EvidenceSpan("policy.md", 0, 2), "claim_status");
         assertTrue(GATE.validateClaim(claim, "阈值文本").isAccepted());
     }
 
     @Test
     void samePropertyDifferentTextIsConflict() {
-        Claim a = Claim.source(UnitId.generate(), "口径A", new EvidenceSpan("s", 0, 1), "deposit_refund_condition");
-        Claim b = Claim.source(UnitId.generate(), "口径B", new EvidenceSpan("s", 0, 1), "deposit_refund_condition");
+        Claim a = Claim.source(UnitId.generate(), "口径A", new EvidenceSpan("s", 0, 1), "claim_status");
+        Claim b = Claim.source(UnitId.generate(), "口径B", new EvidenceSpan("s", 0, 1), "claim_status");
         Optional<String> conflict = GATE.detectPropertyConflict(List.of(a, b));
         assertTrue(conflict.isPresent());
-        assertEquals("deposit_refund_condition", conflict.get());
+        assertEquals("claim_status", conflict.get());
     }
 
     @Test
     void samePropertySameTextIsNotConflict() {
-        Claim a = Claim.source(UnitId.generate(), "口径A", new EvidenceSpan("s", 0, 1), "deposit_refund_condition");
-        Claim b = Claim.source(UnitId.generate(), "口径A", new EvidenceSpan("s", 0, 1), "deposit_refund_condition");
+        Claim a = Claim.source(UnitId.generate(), "口径A", new EvidenceSpan("s", 0, 1), "claim_status");
+        Claim b = Claim.source(UnitId.generate(), "口径A", new EvidenceSpan("s", 0, 1), "claim_status");
         assertTrue(GATE.detectPropertyConflict(List.of(a, b)).isEmpty());
     }
 }

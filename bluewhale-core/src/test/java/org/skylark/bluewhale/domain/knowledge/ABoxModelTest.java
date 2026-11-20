@@ -19,9 +19,9 @@ class ABoxModelTest {
     @Test
     void entityMatchesCanonicalNameAndAliases() {
         Entity entity = new Entity(UnitId.generate(), SCOPE, "Party", "某某科技有限公司",
-                List.of("甲方", "出租人"), null, NOW);
+                List.of("主体A", "主体B"), null, NOW);
         assertTrue(entity.matchesAlias("某某科技有限公司"));
-        assertTrue(entity.matchesAlias("甲方"));
+        assertTrue(entity.matchesAlias("主体A"));
         assertFalse(entity.matchesAlias("无关公司"));
     }
 
@@ -34,13 +34,13 @@ class ABoxModelTest {
     @Test
     void sourcePropertyValueRequiresEvidenceSpan() {
         assertThrows(IllegalArgumentException.class, () -> new PropertyValue(UnitId.generate(),
-                UnitId.generate(), "deposit_amount", "15000", EvidenceGrade.SOURCE, null, null));
+                UnitId.generate(), "claim_amount", "15000", EvidenceGrade.SOURCE, null, null));
     }
 
     @Test
     void relationFactIsBiTemporal() {
         RelationFact fact = new RelationFact(UnitId.generate(), UnitId.generate(), UnitId.generate(),
-                "LEASE_HAS_DEPOSIT", NOW.minusSeconds(60), NOW.plusSeconds(60), null, null);
+                "REQUEST_HAS_ITEM", NOW.minusSeconds(60), NOW.plusSeconds(60), null, null);
         assertTrue(fact.isEffectiveAt(NOW));
         assertFalse(fact.isEffectiveAt(NOW.plusSeconds(120)));
     }

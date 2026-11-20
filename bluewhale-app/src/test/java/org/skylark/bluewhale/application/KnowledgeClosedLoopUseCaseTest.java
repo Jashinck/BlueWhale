@@ -46,7 +46,7 @@ class KnowledgeClosedLoopUseCaseTest {
     void shouldReleaseKnowledgeAndMakeItRetrievable() {
         Scope scope = Scope.of("acme", "ws-1", null, null, null, null);
         IngestResult submitted = ingest.submit(new IngestCommand("trace-1", "author-1", scope,
-                "owner-1", "legal", "合同金额超过 10 万需特批", "policy.md"));
+                "owner-1", "compliance", "申报金额超过 10 万需审批", "policy.md"));
         assertEquals(ChangeRequestStatus.DRAFT, submitted.status());
 
         UnitId crId = UnitId.of(submitted.crId());
@@ -63,7 +63,7 @@ class KnowledgeClosedLoopUseCaseTest {
 
         assertEquals(ChangeRequestStatus.RELEASED, released.status());
         assertNotNull(released.appliedUnitId());
-        assertEquals("合同金额超过 10 万需特批",
+        assertEquals("申报金额超过 10 万需审批",
                 unitRepository.findById(UnitId.of(released.appliedUnitId()))
                         .orElseThrow().content().abstractText());
     }

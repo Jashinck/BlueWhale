@@ -48,7 +48,7 @@ class KnowledgeWorkflowEngineTest {
     private static final Actor HUMAN = new Actor("reviewer-1", ActorType.HUMAN);
     private static final Actor SYSTEM = Actor.system("bot");
     private static final OntologySchema ONTOLOGY = new OntologySchema("1.0",
-            List.of(new PropertyDef("deposit_refund_condition", "enum", List.of("normal"), true)),
+            List.of(new PropertyDef("claim_status", "enum", List.of("normal"), true)),
             List.of(), List.of());
 
     private InMemoryContextUnitRepository unitRepository;
@@ -69,9 +69,9 @@ class KnowledgeWorkflowEngineTest {
         GovernReviewUseCase govern = new GovernReviewUseCase(changeRequests, applier, () -> NOW);
         workflows = new InMemoryWorkflowInstanceRepository();
         wikiStore = new FakeWikiStore();
-        ConnectorPort connector = uri -> new ConnectorPort.FetchedContent(uri, "合同文本", "sha256:src");
+        ConnectorPort connector = uri -> new ConnectorPort.FetchedContent(uri, "源文档内容", "sha256:src");
         ClaimExtractionPort extractor = text -> List.of(Claim.source(UnitId.generate(),
-                "正常退租应退还保证金", new EvidenceSpan("src", 0, 5), "deposit_refund_condition"));
+                "正常终止应退还申报金额", new EvidenceSpan("src", 0, 5), "claim_status"));
         OntologyPort ontologyPort = () -> ONTOLOGY;
         engine = new KnowledgeWorkflowEngine(connector, wikiStore, Optional.of(extractor), ontologyPort,
                 ingest, govern, workflows, () -> NOW);
@@ -79,7 +79,7 @@ class KnowledgeWorkflowEngineTest {
 
     @Test
     void startProducesAwaitingReviewAndWritesWiki() {
-        WorkflowInstance workflow = engine.start("lease.md", SCOPE, "owner-1");
+        WorkflowInstance workflow = engine.start("source.md", SCOPE, "owner-1");
 
         assertEquals(WorkflowState.AWAITING_REVIEW, workflow.state());
         assertNotNull(workflow.changeRequestId());
@@ -88,7 +88,7 @@ class KnowledgeWorkflowEngineTest {
 
     @Test
     void humanApprovalReleasesAndCompilesUnit() {
-        WorkflowInstance workflow = engine.start("lease.md", SCOPE, "owner-1");
+        WorkflowInstance workflow = engine.start("source.md", SCOPE, "owner-1");
 
         WorkflowInstance completed = engine.resume(workflow.id(), HUMAN, true);
 
@@ -100,7 +100,7 @@ class KnowledgeWorkflowEngineTest {
 
     @Test
     void systemCannotSelfApprove() {
-        WorkflowInstance workflow = engine.start("lease.md", SCOPE, "owner-1");
+        WorkflowInstance workflow = engine.start("source.md", SCOPE, "owner-1");
         assertThrows(IllegalStateException.class, () -> engine.resume(workflow.id(), SYSTEM, true));
     }
 
@@ -116,7 +116,7 @@ class KnowledgeWorkflowEngineTest {
                                 new InMemoryIndexAdapter(), new FixedEmbedding(), () -> NOW), () -> NOW),
                 workflows, () -> NOW);
 
-        WorkflowInstance workflow = noExtractor.start("lease.md", SCOPE, "owner-1");
+        WorkflowInstance workflow = noExtractor.start("source.md", SCOPE, "owner-1");
 
         assertEquals(WorkflowState.FAILED, workflow.state());
     }

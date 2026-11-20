@@ -274,7 +274,7 @@ sequenceDiagram
 | BlueWhale 与 Langur 分工 | BlueWhale 负责加工、存储、生命周期和 `resolve()`；Langur 负责预算、渲染、注入和 hook | 已定，2026-10-17 |
 | 共享索引库 | 将 Langur 的向量端口和实现下沉为 `skylark-index`，两个项目共用，避免双写 | 已定，2026-10-17 |
 | 抽取技术栈 | 默认使用 Java，复用 Langur 的模型矩阵和 `LlmGateway`；确有生态必要性时再评审 Python 边车 | 已定，2026-11-06 |
-| 销毁与合规 | 默认软失效，硬删除走受控 erasure；legal hold 阻断普通擦除，备份恢复后先重放删除墓碑 | 工程方案已定；hold 条件和备份期限由法务确认 |
+| 销毁与合规 | 默认软失效，硬删除走受控 erasure；legal hold 阻断普通擦除，备份恢复后先重放删除墓碑 | 工程方案已定；hold 条件和备份期限由合规确认 |
 | 生命周期建设时间 | 状态机、四条时间轴、owner、血缘和事件表在地基阶段实现，自动化策略后续补齐 | 已定，2026-11-06 |
 | 本体分层 | 分为框架内置、领域插件和项目术语表；规则发布前必须绑定 `binds_property` | 已定，2026-11-06 |
 | Schema 载体 | 使用外置 YAML，与 Wiki 同仓库版本化，通过启动校验和 CI 检查 | 已定，2026-11-06 |
@@ -569,14 +569,14 @@ ImpactReport ImpactUseCase.impact(UnitId id, int depth);          // 血缘影�
 
 ### 14.1 四条时间轴
 
-法务与合规场景需要四条时间轴，且必须分列存储、不可混用：
+合规与合规场景需要四条时间轴，且必须分列存储、不可混用：
 
 | 轴 | 字段 | 回答什么问题 | 例 |
 |---|---|---|---|
 | 现实轴 | `validFrom` / `validTo` | 这条事实在真实世界何时成立、何时终止 | 制度 2025-01-01 起施行，2026-10-01 被新规替代 |
 | 系统轴 | `learnedAt` / `supersededAt` | 系统何时知道它、何时不再认为它成立 | 2026-10-18 入库；2026-10-20 因源变更被取代 |
 | 采集轴 | `sourcePublishedAt` / `capturedAt` | 源何时发布 vs 何时被采集 | 2020 年发文的老制度，2026 年才数字化入库 |
-| 治理轴 | `reviewDueAt` / `reviewedAt` / `retentionUntil` / `erasedAt` | 何时该复审、保留到何时、何时销毁 | 集团制度每年复审；合同保留至期满后 10 年 |
+| 治理轴 | `reviewDueAt` / `reviewedAt` / `retentionUntil` / `erasedAt` | 何时该复审、保留到何时、何时销毁 | 集团制度每年复审；文档保留至期满后 10 年 |
 
 现实轴 ≠ 系统轴是 point-in-time 查询的基础（"2026 年 3 月时系统认为什么为真"）；采集轴 ≠ 现实轴是陈旧检测的基础（一份 2020 年发布、从未复审的制度，即使 `validTo` 为空也应触发 `STALE_SUSPECT`）。原有设计 把后两条省掉了，导致"老文件新入库"会被误判为新鲜知识。
 
@@ -683,9 +683,9 @@ stateDiagram-v2
 ```
 source 采购管理制度（3.2 版）
   └─ segment 第3章-第12条-第2款
-       └─ claim r-8801 采购合同法务审核阈值
+       └─ claim r-8801 采购文档合规审核阈值
             └─ distilled 采购审批要点摘要
-                 └─ skill 合同审查 checklist
+                 └─ skill 文档审查 checklist
 ```
 
 传播规则（关键：不自动级联失效）：
@@ -714,7 +714,7 @@ ImpactReport impact(UnitId id, int depth);
 | 项 | 设计 |
 |---|---|
 | 归属 | 每条 `origin=DECLARED` 的 unit 必须有 `ownerId`（人或团队）+ `ownerOrg`；`DISTILLED` 晋升时继承自源知识的 owner |
-| 复审周期 | 按 authority 分档：上位法 3 年 / 集团制度 1 年 / 部门细则 6 月 / 合同约定 随合同期限 / `OBSERVED` 记忆 不复审只衰减 |
+| 复审周期 | 按 authority 分档：上位法 3 年 / 集团制度 1 年 / 部门细则 6 月 / 协议约定 随协议期限 / `OBSERVED` 记忆 不复审只衰减 |
 | 逾期动作 | `reviewDueAt < now` → `→STALE_SUSPECT` + 通知 owner + 进治理看板 |
 | 无主资产 | owner 离职/转岗触发资产转移流程；30 天无主 → `STALE_SUSPECT`；90 天无主 → `ARCHIVED` |
 | 复审产物 | `reviewedAt` 更新 + `bw_review` 留痕；复审可以是"确认仍有效"（零改动也有价值，它把不确定性清零） |
@@ -729,7 +729,7 @@ ImpactReport impact(UnitId id, int depth);
 
 erasure 流程五步：
 
-1. 请求：用户行使删除权 / 保留期到期 / 密级误标 / 法务指令。
+1. 请求：用户行使删除权 / 保留期到期 / 密级误标 / 合规指令。
 2. 校验：是否存在 `legal hold`——有则冻结在 `EXPIRED`，不得进 `ERASED`（hold 优先于删除权，这是合规惯例）。
 3. 计算级联范围：派生物（lineage 下游）、向量索引、embedding 与 摘要/概览（可反演出原文，属个人数据，必须一起删）、原文与对象存储副本、检索缓存、以及备份策略下的最长残留期。
 4. 执行 + 墓碑：写 `bw_erasure`（删了什么、依据、时间、执行者、级联清单、残留说明），unit 行保留 `id + erasedAt + reason`，其余字段置空。
@@ -737,7 +737,7 @@ erasure 流程五步：
 
 最容易被漏掉的是第 3 步的 embedding 与摘要——只删原文不删向量，等于没删。
 
-备份与恢复口径（销毁与合规 已定工程方案）：在线数据立即擦除；备份不逐条修改，按既定保留期自然淘汰；任何备份恢复后，必须先重放 `bw_erasure` 墓碑、再开放读写与召回，防止已删除数据复活。legal hold 的具体适用条件、与用户删除权的最终合规优先级、备份保留期限由法务/合规确认并配置，框架不把期限写成常量。
+备份与恢复口径（销毁与合规 已定工程方案）：在线数据立即擦除；备份不逐条修改，按既定保留期自然淘汰；任何备份恢复后，必须先重放 `bw_erasure` 墓碑、再开放读写与召回，防止已删除数据复活。legal hold 的具体适用条件、与用户删除权的最终合规优先级、备份保留期限由合规/合规确认并配置，框架不把期限写成常量。
 
 ### 14.7 发布模型：批次、未来生效、灰度、回滚
 
@@ -860,7 +860,7 @@ ImpactReport         ImpactUseCase.impact(unitId, depth);
 
 ## 15. 知识端到端闭环
 
-完整机制见 `KNOWLEDGE-CLOSED-LOOP-DESIGN.md`，流程图见 `doc/diagrams/22-knowledge-loop.png`，参考项目的对照分析见该文档附录。
+完整机制见 `KNOWLEDGE-CLOSED-LOOP-DESIGN.md`，流程图见 `doc/diagrams/22-knowledge-loop.png`。
 
 原有知识流程只覆盖入库和召回，使用结果无法回到知识本身。主要缺少三条通路：把使用结果关联到具体知识版本，把确认的问题转成变更单，把修复过的问题转成回归用例。
 
@@ -879,7 +879,7 @@ ChangeRequest 类型为 ADD、REVISE、DEPRECATE、REBIND、ONTOLOGY、RECLASS�
 
 新增 `bw_signal`、`bw_attribution`、`bw_change_request`、`bw_regression_case` 四张表，`bw_publish_batch` 增加 `manifest_hash` 和 `regression_run_id`。
 
-框架内核提供信号、归因、变更单、回归、发布传播和 `reportSignal` 契约。领域包提供本体、规则模板、阈值、评测集和消费方适配器。租赁合同审查只是其中一个验证实例。
+框架内核提供信号、归因、变更单、回归、发布传播和 `reportSignal` 契约。领域包提供本体、规则模板、阈值、评测集和消费方适配器。规则审查示例只是其中一个验证实例。
 
 闭环建设与整体实施计划并行：先完成版本与信号，再统一写入口，随后实现归因与草稿、影响面与防震荡，最后验证领域包推广。
 

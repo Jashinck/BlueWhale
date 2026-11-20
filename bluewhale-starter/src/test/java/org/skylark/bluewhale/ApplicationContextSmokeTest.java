@@ -34,6 +34,6 @@ class ApplicationContextSmokeTest {
         assertNotNull(workflowEngine);
         assertNotNull(wikiStorePort);
         assertNotNull(connectorPort);
-        assertTrue(ontologyPort.load().hasProperty("deposit_refund_condition"));
+        assertTrue(ontologyPort.load().hasProperty("claim_status"));
     }
 }

@@ -16,9 +16,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OpenAICompatClaimExtractionAdapterTest {
 
-    private static final String SOURCE = "正常退租应退还保证金。违约时不予退还。";
+    private static final String SOURCE = "正常终止应退还申报金额。违约时不予退还。";
     private static final OntologySchema ONTOLOGY = new OntologySchema("1.0",
-            List.of(new PropertyDef("deposit_refund_condition", "enum", List.of("normal"), true)),
+            List.of(new PropertyDef("claim_status", "enum", List.of("normal"), true)),
             List.of(), List.of());
 
     private static OpenAICompatClaimExtractionAdapter adapter(String apiKey) {
@@ -29,14 +29,14 @@ class OpenAICompatClaimExtractionAdapterTest {
 
     @Test
     void locatableQuoteBecomesSourceClaimWithSpan() {
-        String json = "[{\"text\":\"正常退租退还保证金\",\"quote\":\"正常退租应退还保证金\",\"bindsProperty\":\"deposit_refund_condition\"}]";
+        String json = "[{\"text\":\"正常终止退还申报金额\",\"quote\":\"正常终止应退还申报金额\",\"bindsProperty\":\"claim_status\"}]";
         List<Claim> claims = adapter("").parseClaims(json, SOURCE);
         assertEquals(1, claims.size());
         Claim claim = claims.get(0);
         assertEquals(EvidenceGrade.SOURCE, claim.grade());
-        assertEquals("deposit_refund_condition", claim.bindsProperty());
+        assertEquals("claim_status", claim.bindsProperty());
         assertEquals(0, claim.evidenceSpan().start());
-        assertEquals("正常退租应退还保证金".length(), claim.evidenceSpan().end());
+        assertEquals("正常终止应退还申报金额".length(), claim.evidenceSpan().end());
     }
 
     @Test

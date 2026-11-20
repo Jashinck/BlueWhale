@@ -30,14 +30,14 @@ class EntityResolutionTest {
 
     @Test
     void crossDocumentMentionsResolveToSameEntity() {
-        Entity contract = resolve.resolve(new EntityMention("某某科技有限公司", "Party", List.of("甲方"), null),
+        Entity contract = resolve.resolve(new EntityMention("某某科技有限公司", "Party", List.of("主体A"), null),
                 SCOPE, UnitId.generate());
-        Entity diligence = resolve.resolve(new EntityMention("甲方", "Party", List.of("出租人"), null),
+        Entity diligence = resolve.resolve(new EntityMention("主体A", "Party", List.of("主体B"), null),
                 SCOPE, UnitId.generate());
 
         assertEquals(contract.id(), diligence.id());
         assertEquals(1, entityRepository.findAll().size());
-        assertTrue(diligence.matchesAlias("出租人"));
+        assertTrue(diligence.matchesAlias("主体B"));
         assertTrue(diligence.matchesAlias("某某科技有限公司"));
     }
 
@@ -51,7 +51,7 @@ class EntityResolutionTest {
     @Test
     void differentTypeIsNotMergedEvenWithSameName() {
         resolve.resolve(new EntityMention("某某", "Party", List.of(), null), SCOPE, UnitId.generate());
-        resolve.resolve(new EntityMention("某某", "Contract", List.of(), null), SCOPE, UnitId.generate());
+        resolve.resolve(new EntityMention("某某", "Request", List.of(), null), SCOPE, UnitId.generate());
         assertEquals(2, entityRepository.findAll().size());
     }
 }

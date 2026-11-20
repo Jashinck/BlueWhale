@@ -81,7 +81,7 @@ class ContextUnitTest {
         ContextUnit expired = ContextUnit.create(
                 UnitId.generate(), SCOPE, UnitKind.SEMANTIC, Origin.OBSERVED,
                 UnitContent.of("contract"), lifecycle(UnitState.EXPIRED),
-                new Ownership("legal", "compliance", 365, true, "litigation hold"),
+                new Ownership("compliance", "compliance", 365, true, "litigation hold"),
                 Trust.observed(0.9), Economy.initial(0.9), Provenance.ofSource("contract.pdf"),
                 Lineage.empty(), List.of());
 

@@ -16,7 +16,7 @@
 | ② | Wiki 真源载体 | **Git 仓库** | md 版本化 + 天然 diff + 审计 + 回滚；WikiPatch 即 git diff |
 | ③ | Ontology 存储 | **YAML 同仓 + 启动校验** | 与 Wiki 同仓库版本化，启动 fail-fast + CI 检查 |
 | ④ | 抽取模型 | **复用 Langur 矩阵经 `ExtractionPort`** | 编排器不重做模型网关，LLM 推理委托 Langur |
-| ⑤ | 首个验证实例 | **租赁合同审查 Pack** | 以保证金误报事故为首个回归用例 |
+| ⑤ | 首个验证实例 | **规则审查示例 Pack** | 以阈值误报示例为首个回归用例 |
 | ⑥ | 首期切入 | **P1 构建自动化**（P0 数据前置随附） | 先跑通"源 → Wiki → ContextUnit" |
 
 **①+④ 的合取含义**：BlueWhale 内嵌编排器负责**工作流控制 + 确定性校验 + 状态闸门**；LLM 推理经 `ExtractionPort` 委托 Langur 模型矩阵（不重做网关）；Langur 仍负责消费侧装配。知识工程因此在 BlueWhale 内自包含，可被任意消费方复用。这落在 BlueWhale 既有的写路径职责内（总体设计 §3），不违背"机制/编排"大边界，只是把**知识工程侧的编排**收归 BlueWhale。
@@ -61,11 +61,11 @@ YAML 骨架（示意）：
 ```yaml
 ontologyVersion: "1.0"
 properties:
-  - id: deposit_refund_condition
+  - id: claim_status
     type: enum
     values: [normal, breach, mutual]
     binds_required: true
-entityTypes: [Contract, Clause, Party]
+entityTypes: [Request, Clause, Party]
 relationTypes: [GOVERNS, REFERENCES, SUPERSEDES]
 grades: [SOURCE, DERIVED, EXPERT, RETRO]
 ```
@@ -145,9 +145,9 @@ ingest → parse → segment → extract(LLM, Ontology约束) → normalize/disa
 | 1.6 | 内嵌编排器骨架（工作流实例持久化 + 人审断点） | 构建工作流可暂停/恢复 |
 | 1.7 | `IngestContextUseCase` 接编排器，抽取经 `ExtractionPort` | 一份源文档自动走完到 ChangeRequest(ADD) |
 
-## 9. 验证实例：租赁合同审查 Pack
+## 9. 验证实例：规则审查示例 Pack
 
-以保证金误报事故为首个回归用例：发布前应被"同属性口径冲突检查"拦下。Pack 提供租赁本体（属性轴/规则模板/阈值/评测集）+ 消费方适配器；内核不改。
+以阈值误报示例为首个回归用例：发布前应被"同属性口径冲突检查"拦下。Pack 提供示例本体（属性轴/规则模板/阈值/评测集）+ 消费方适配器；内核不改。
 
 ## 10. 与既有文档/边界的关系
 

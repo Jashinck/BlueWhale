@@ -32,7 +32,7 @@ ResolveEntitiesUseCase.resolve(EntityMention mention, Scope scope, UnitId source
 - 抽取适配器 `OpenAICompatEntityExtractionAdapter`（extract 模块，仿 ClaimExtraction）：LLM 返回 `{name, entityType, aliases[], quote}`，quote 定位 evidenceSpan；entityType 须 ∈ TBox（SHACL-lite 校验，非法丢弃）。
 
 ### 验收
-合同"甲方=某某科技"与尽调"出租人=某某科技"归并到同一 Entity；别名集合并。
+主文档"主体A=某某科技"与关联文档"主体B=某某科技"归并到同一 Entity；别名集合并。
 
 ---
 
@@ -51,7 +51,7 @@ ExtractRelationsUseCase.extract(String sourceText, Scope scope, UnitId sourceUni
 - `OpenAICompatRelationExtractionAdapter`：LLM 返回 `{from, to, relationType, quote}`；relationType ∈ TBox。
 
 ### 验收
-`LEASE_HAS_DEPOSIT(Contract, Deposit)` 通过；`LEASE_HAS_DEPOSIT(Party, Deposit)` 因 domain 不符被拒。
+`REQUEST_HAS_ITEM(Request, Item)` 通过；`REQUEST_HAS_ITEM(Party, Item)` 因 domain 不符被拒。
 
 ---
 
@@ -84,8 +84,8 @@ interface RuleEvaluator { RuleResult evaluate(Rule rule, FactSet facts); }
 ```
 机制：
 - `SimpleEvaluationContext.forReadOnlyDataBinding().build()`（禁类型引用/构造/反射，只读）。
-- 每个 fact 设为 SpEL 变量：`context.setVariable("deposit_amount", 15000.0)`。
-- **conditionExpr 用 SpEL 变量语法**：`#deposit_amount > 2 * #monthly_rent`。
+- 每个 fact 设为 SpEL 变量：`context.setVariable("claim_amount", 15000.0)`。
+- **conditionExpr 用 SpEL 变量语法**：`#claim_amount > 2 * #baseline_amount`。
 - `parser.parseExpression(conditionExpr).getValue(context, Boolean.class)`。
 - needs 不全 → `RuleResult(triggered=false, evidence=["missing facts: ..."])`（待核实，不误判）。
 - 求值异常 → triggered=false + 记录原因（不抛断流程）。
@@ -100,7 +100,7 @@ interface RuleRepository { void save(Rule); Optional<Rule> findById(UnitId);
 - `EvaluateRulesUseCase.evaluate(List<Rule> rules, FactSet facts) → List<RuleResult>`（仅触发项可筛）。
 
 ### 验收
-`#deposit_amount > 2 * #monthly_rent`，facts{15000, 6000} → triggered；{10000, 6000} → 不触发；缺 monthly_rent → 待核实不触发。
+`#claim_amount > 2 * #baseline_amount`，facts{15000, 6000} → triggered；{10000, 6000} → 不触发；缺 baseline_amount → 待核实不触发。
 
 ---
 
@@ -116,23 +116,23 @@ record RuleGroup(String releaseId, List<Rule> rules) {}
 - REST：`POST /api/knowledge/rules/by-property`。
 
 ### 验收
-props={deposit_amount} → 返回 deposit_cap 规则；无关属性 → 空。
+props={claim_amount} → 返回 amount_cap 规则；无关属性 → 空。
 
 ---
 
-## P0.7 端到端：押金特批 + 回归门
+## P0.7 端到端：申报金额审批 + 回归门
 
 流程：
 ```
-抽取 PropertyValue(deposit_amount=15000, monthly_rent=6000, entity=Contract)
+抽取 PropertyValue(claim_amount=15000, baseline_amount=6000, entity=Request)
   → FactSet.fromPropertyValues
-  → ResolveByPropertyUseCase({deposit_amount, monthly_rent}) → deposit_cap 规则
+  → ResolveByPropertyUseCase({claim_amount, baseline_amount}) → amount_cap 规则
   → EvaluateRulesUseCase → triggered(SPECIAL_APPROVAL)
-  → 特批项清单（citation=deposit_cap.md + 事实证据）
+  → 审批项清单（citation=amount_cap.md + 事实证据）
 ```
 回归用例（进 RegressionUseCase 缺陷集）：
-- `{deposit:15000, rent:6000}` → 特批触发。
-- `{deposit:10000, rent:6000}` → 不触发。
+- `{claim_amount:15000, baseline_amount:6000}` → 审批触发。
+- `{claim_amount:10000, baseline_amount:6000}` → 不触发。
 REST：`POST /api/knowledge/evaluate`（body: facts + scope）→ 触发规则清单。
 
 ---

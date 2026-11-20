@@ -18,7 +18,7 @@ class ChangeRequestTest {
 
     private final KnowledgePatch patch = KnowledgePatch.add(
             Scope.of("acme", "ws-1", null, null, null, null),
-            "owner-1", "legal", "a policy rule", "policy.md");
+            "owner-1", "compliance", "a policy rule", "policy.md");
 
     @Test
     void shouldWalkHappyPathFromDraftToReleased() {

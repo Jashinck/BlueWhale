@@ -41,14 +41,14 @@ class ChangeApplierTest {
     }
 
     private UnitId addUnit(String content) {
-        KnowledgePatch patch = KnowledgePatch.add(SCOPE, "owner-1", "legal", content, "policy.md");
+        KnowledgePatch patch = KnowledgePatch.add(SCOPE, "owner-1", "compliance", content, "policy.md");
         return applier.apply(ChangeRequest.draft(ChangeRequestType.ADD, "author-1", patch, NOW), REVIEWER);
     }
 
     @Test
     void reviseSupersedesOldAndActivatesRevisedWithLineage() {
         UnitId oldId = addUnit("原始规则");
-        KnowledgePatch revisePatch = KnowledgePatch.revise(SCOPE, "owner-1", "legal",
+        KnowledgePatch revisePatch = KnowledgePatch.revise(SCOPE, "owner-1", "compliance",
                 "修订后的规则", "policy.md", oldId);
 
         UnitId newId = applier.apply(
@@ -66,7 +66,7 @@ class ChangeApplierTest {
     @Test
     void deprecateArchivesTarget() {
         UnitId oldId = addUnit("待废止规则");
-        KnowledgePatch deprecatePatch = new KnowledgePatch(SCOPE, "owner-1", "legal",
+        KnowledgePatch deprecatePatch = new KnowledgePatch(SCOPE, "owner-1", "compliance",
                 "废止原因", "policy.md", oldId);
 
         UnitId returned = applier.apply(
