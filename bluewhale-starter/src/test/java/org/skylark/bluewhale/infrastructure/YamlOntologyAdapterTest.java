@@ -15,17 +15,17 @@ class YamlOntologyAdapterTest {
     private static final String YAML = """
             ontologyVersion: "1.0"
             properties:
-              - id: claim_status
+              - id: qualification_level
                 type: enum
-                values: [normal, breach, mutual]
+                values: [qualified, probation, suspended]
                 bindsRequired: true
             entityTypes:
-              - id: Request
-              - id: Clause
+              - id: Supplier
+              - id: Product
             relationTypes:
-              - id: GOVERNS
-                domain: Clause
-                range: Request
+              - id: SUPPLIES
+                domain: Supplier
+                range: Product
             """;
 
     @Test
@@ -33,16 +33,16 @@ class YamlOntologyAdapterTest {
         OntologySchema schema = YamlOntologyAdapter.parse(
                 new ByteArrayInputStream(YAML.getBytes(StandardCharsets.UTF_8)));
         assertEquals("1.0", schema.version());
-        assertTrue(schema.hasProperty("claim_status"));
-        assertTrue(schema.isAllowedValue("claim_status", "breach"));
+        assertTrue(schema.hasProperty("qualification_level"));
+        assertTrue(schema.isAllowedValue("qualification_level", "probation"));
         assertEquals(1, schema.requiredBindProperties().size());
     }
 
     @Test
     void loadsDefaultResource() {
         OntologySchema schema = new YamlOntologyAdapter("ontology/default.yaml").load();
-        assertTrue(schema.hasProperty("claim_status"));
-        assertTrue(schema.hasProperty("amount_threshold"));
+        assertTrue(schema.hasProperty("qualification_level"));
+        assertTrue(schema.hasProperty("min_credit_score"));
     }
 
     @Test
@@ -55,11 +55,11 @@ class YamlOntologyAdapterTest {
         String bad = """
                 ontologyVersion: "1.0"
                 properties:
-                  - id: claim_status
+                  - id: qualification_level
                     type: enum
-                    values: [normal]
+                    values: [qualified]
                     bindsRequired: true
-                  - id: claim_status
+                  - id: qualification_level
                     type: string
                 """;
         assertThrows(IllegalArgumentException.class, () -> YamlOntologyAdapter.parse(

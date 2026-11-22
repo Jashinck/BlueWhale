@@ -30,28 +30,28 @@ class EntityResolutionTest {
 
     @Test
     void crossDocumentMentionsResolveToSameEntity() {
-        Entity contract = resolve.resolve(new EntityMention("某某科技有限公司", "Party", List.of("主体A"), null),
+        Entity supplierA = resolve.resolve(new EntityMention("某某实业有限公司", "Material", List.of("供应商A"), null),
                 SCOPE, UnitId.generate());
-        Entity diligence = resolve.resolve(new EntityMention("主体A", "Party", List.of("主体B"), null),
+        Entity supplierB = resolve.resolve(new EntityMention("供应商A", "Material", List.of("供应商B"), null),
                 SCOPE, UnitId.generate());
 
-        assertEquals(contract.id(), diligence.id());
+        assertEquals(supplierA.id(), supplierB.id());
         assertEquals(1, entityRepository.findAll().size());
-        assertTrue(diligence.matchesAlias("主体B"));
-        assertTrue(diligence.matchesAlias("某某科技有限公司"));
+        assertTrue(supplierB.matchesAlias("供应商B"));
+        assertTrue(supplierB.matchesAlias("某某实业有限公司"));
     }
 
     @Test
     void distinctEntitiesAreNotMerged() {
-        resolve.resolve(new EntityMention("甲公司", "Party", List.of(), null), SCOPE, UnitId.generate());
-        resolve.resolve(new EntityMention("乙公司", "Party", List.of(), null), SCOPE, UnitId.generate());
+        resolve.resolve(new EntityMention("甲供应商", "Material", List.of(), null), SCOPE, UnitId.generate());
+        resolve.resolve(new EntityMention("乙供应商", "Material", List.of(), null), SCOPE, UnitId.generate());
         assertEquals(2, entityRepository.findAll().size());
     }
 
     @Test
     void differentTypeIsNotMergedEvenWithSameName() {
-        resolve.resolve(new EntityMention("某某", "Party", List.of(), null), SCOPE, UnitId.generate());
-        resolve.resolve(new EntityMention("某某", "Request", List.of(), null), SCOPE, UnitId.generate());
+        resolve.resolve(new EntityMention("某某", "Material", List.of(), null), SCOPE, UnitId.generate());
+        resolve.resolve(new EntityMention("某某", "Supplier", List.of(), null), SCOPE, UnitId.generate());
         assertEquals(2, entityRepository.findAll().size());
     }
 }

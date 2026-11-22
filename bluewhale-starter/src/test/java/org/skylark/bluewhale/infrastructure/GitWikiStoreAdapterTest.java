@@ -25,21 +25,21 @@ class GitWikiStoreAdapterTest {
     @Test
     void writeThenReadRoundTrips() {
         GitWikiStoreAdapter store = new GitWikiStoreAdapter(tempDir.resolve("wiki"));
-        WikiFrontmatter frontmatter = new WikiFrontmatter("claim_status", EvidenceGrade.SOURCE,
+        WikiFrontmatter frontmatter = new WikiFrontmatter("qualification_level", EvidenceGrade.SOURCE,
                 NOW, "generic", "v1", List.of("amount"), List.of("amount"));
-        WikiPage page = new WikiPage("rules/amount_cap.md", frontmatter, "# 申报金额\n正常终止应退还。", "sha256:input");
+        WikiPage page = new WikiPage("rules/price_cap.md", frontmatter, "# 采购价\n合格供应商正常供货。", "sha256:input");
 
         store.write(page);
 
-        assertTrue(store.exists("rules/amount_cap.md"));
-        WikiPage read = store.read("rules/amount_cap.md");
-        assertEquals("claim_status", read.frontmatter().bindsProperty());
+        assertTrue(store.exists("rules/price_cap.md"));
+        WikiPage read = store.read("rules/price_cap.md");
+        assertEquals("qualification_level", read.frontmatter().bindsProperty());
         assertEquals(EvidenceGrade.SOURCE, read.frontmatter().grade());
         assertEquals(NOW, read.frontmatter().effectiveFrom());
         assertEquals(List.of("amount"), read.frontmatter().needs());
-        assertEquals("# 申报金额\n正常终止应退还。", read.markdown());
+        assertEquals("# 采购价\n合格供应商正常供货。", read.markdown());
         assertTrue(read.sourceHash().startsWith("sha256:"));
-        assertEquals(List.of("rules/amount_cap.md"), store.listPages());
+        assertEquals(List.of("rules/price_cap.md"), store.listPages());
     }
 
     @Test

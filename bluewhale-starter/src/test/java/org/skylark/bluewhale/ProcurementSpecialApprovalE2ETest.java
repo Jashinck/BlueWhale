@@ -23,20 +23,20 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class AmountSpecialApprovalE2ETest {
+class ProcurementSpecialApprovalE2ETest {
 
     private static final Scope SCOPE = Scope.of("acme", "ws-1", null, null, null, null);
-    private static final Set<String> PROPS = Set.of("claim_amount", "baseline_amount");
+    private static final Set<String> PROPS = Set.of("unit_price", "baseline_price");
 
     private EvaluateKnowledgeUseCase evaluateKnowledge;
 
     @BeforeEach
     void setUp() {
         InMemoryRuleRepository ruleRepository = new InMemoryRuleRepository();
-        ruleRepository.save(new Rule(UnitId.generate(), "claim_amount",
-                "#claim_amount > 2 * #baseline_amount", RuleAction.SPECIAL_APPROVAL, "HIGH",
-                EvidenceGrade.SOURCE, List.of("claim_amount", "baseline_amount"), "v1",
-                "amount_cap.md", RuleState.ACTIVE));
+        ruleRepository.save(new Rule(UnitId.generate(), "unit_price",
+                "#unit_price > 2 * #baseline_price", RuleAction.SPECIAL_APPROVAL, "HIGH",
+                EvidenceGrade.SOURCE, List.of("unit_price", "baseline_price"), "v1",
+                "price_cap.md", RuleState.ACTIVE));
         SpelRuleEvaluator evaluator = new SpelRuleEvaluator();
         EvaluateRulesUseCase evaluateRules = new EvaluateRulesUseCase(evaluator);
         ResolveByPropertyUseCase resolveByProperty = new ResolveByPropertyUseCase(ruleRepository, () -> "rel-1");
@@ -44,18 +44,18 @@ class AmountSpecialApprovalE2ETest {
     }
 
     @Test
-    void amountOverTwoTimesBaselineTriggersSpecialApproval() {
+    void priceOverTwoTimesBaselineTriggersSpecialApproval() {
         List<RuleResult> triggered = evaluateKnowledge.evaluate(
-                FactSet.of(Map.of("claim_amount", 15000.0, "baseline_amount", 6000.0)), PROPS, SCOPE);
+                FactSet.of(Map.of("unit_price", 15000.0, "baseline_price", 6000.0)), PROPS, SCOPE);
         assertEquals(1, triggered.size());
         assertTrue(triggered.get(0).triggered());
-        assertEquals("amount_cap.md", triggered.get(0).citation());
+        assertEquals("price_cap.md", triggered.get(0).citation());
     }
 
     @Test
-    void amountWithinCapDoesNotTrigger() {
+    void priceWithinCapDoesNotTrigger() {
         List<RuleResult> triggered = evaluateKnowledge.evaluate(
-                FactSet.of(Map.of("claim_amount", 10000.0, "baseline_amount", 6000.0)), PROPS, SCOPE);
+                FactSet.of(Map.of("unit_price", 10000.0, "baseline_price", 6000.0)), PROPS, SCOPE);
         assertTrue(triggered.isEmpty());
     }
 }

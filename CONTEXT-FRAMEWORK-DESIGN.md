@@ -879,7 +879,7 @@ ChangeRequest 类型为 ADD、REVISE、DEPRECATE、REBIND、ONTOLOGY、RECLASS�
 
 新增 `bw_signal`、`bw_attribution`、`bw_change_request`、`bw_regression_case` 四张表，`bw_publish_batch` 增加 `manifest_hash` 和 `regression_run_id`。
 
-框架内核提供信号、归因、变更单、回归、发布传播和 `reportSignal` 契约。领域包提供本体、规则模板、阈值、评测集和消费方适配器。规则审查示例只是其中一个验证实例。
+框架内核提供信号、归因、变更单、回归、发布传播和 `reportSignal` 契约。领域包提供本体、规则模板、阈值、评测集和消费方适配器。供应链 / 商品主数据只是其中一个验证实例。
 
 闭环建设与整体实施计划并行：先完成版本与信号，再统一写入口，随后实现归因与草稿、影响面与防震荡，最后验证领域包推广。
 

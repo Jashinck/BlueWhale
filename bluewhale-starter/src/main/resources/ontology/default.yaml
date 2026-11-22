@@ -1,38 +1,39 @@
 ontologyVersion: "1.0"
 properties:
-  - id: claim_status
+  - id: qualification_level
     type: enum
-    values: [normal, breach, mutual]
+    values: [qualified, probation, suspended]
     bindsRequired: true
-  - id: amount_threshold
+  - id: min_credit_score
     type: number
     bindsRequired: true
-  - id: claim_amount
+  - id: unit_price
     type: number
     bindsRequired: false
-  - id: baseline_amount
+  - id: baseline_price
     type: number
     bindsRequired: false
   - id: review_note
     type: string
     bindsRequired: false
 entityTypes:
-  - id: Request
-    properties: [claim_amount, baseline_amount, claim_status]
-  - id: Clause
-  - id: Party
-  - id: Item
+  - id: Supplier
+    properties: [qualification_level, min_credit_score]
+  - id: Product
+    properties: [unit_price, baseline_price]
+  - id: Material
+  - id: Category
 relationTypes:
-  - id: GOVERNS
-    domain: Clause
-    range: Request
-  - id: REFERENCES
-    domain: Clause
-    range: Clause
-  - id: SUPERSEDES
-    domain: Clause
-    range: Clause
-  - id: REQUEST_HAS_ITEM
-    domain: Request
-    range: Item
+  - id: SUPPLIES
+    domain: Supplier
+    range: Product
+  - id: IN_CATEGORY
+    domain: Product
+    range: Category
+  - id: HAS_MATERIAL
+    domain: Product
+    range: Material
+  - id: SUBSTITUTE_OF
+    domain: Material
+    range: Material
     maxCardinality: 1

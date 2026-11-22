@@ -30,7 +30,7 @@ class CompileWikiUseCaseTest {
     private static final Instant NOW = Instant.parse("2026-11-12T08:00:00Z");
     private static final Scope SCOPE = Scope.agent("acme", "agent-1");
     private static final OntologySchema ONTOLOGY = new OntologySchema("1.0",
-            List.of(new PropertyDef("claim_status", "enum", List.of("normal", "breach"), true)),
+            List.of(new PropertyDef("qualification_level", "enum", List.of("qualified", "probation"), true)),
             List.of(), List.of());
 
     private InMemoryContextUnitRepository unitRepository;
@@ -46,14 +46,14 @@ class CompileWikiUseCaseTest {
     }
 
     private static WikiPage page(String bindsProperty) {
-        return new WikiPage("rules/amount_cap.md",
+        return new WikiPage("rules/price_cap.md",
                 new WikiFrontmatter(bindsProperty, EvidenceGrade.SOURCE, NOW, null, "v1", null, null),
-                "# 申报金额退还规则\n正常终止应退还申报金额。", "sha256:abc");
+                "# 采购价退还规则\n合格供应商按标准周期供货。", "sha256:abc");
     }
 
     @Test
     void compilesWikiPageToDeclaredActiveUnit() {
-        CompileResult result = compile.compile(page("claim_status"), SCOPE, "owner-1");
+        CompileResult result = compile.compile(page("qualification_level"), SCOPE, "owner-1");
 
         ContextUnit unit = unitRepository.findById(UnitId.of(result.unitId())).orElseThrow();
         assertEquals(UnitKind.SEMANTIC, unit.kind());
@@ -72,7 +72,7 @@ class CompileWikiUseCaseTest {
     @Test
     void rejectsCompileWithoutOwner() {
         assertThrows(IllegalArgumentException.class,
-                () -> compile.compile(page("claim_status"), SCOPE, " "));
+                () -> compile.compile(page("qualification_level"), SCOPE, " "));
     }
 
     private static final class FixedEmbedding implements EmbeddingPort {

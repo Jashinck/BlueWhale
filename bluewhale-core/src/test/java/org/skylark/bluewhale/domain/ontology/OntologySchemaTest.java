@@ -13,9 +13,9 @@ class OntologySchemaTest {
 
     private static OntologySchema schema() {
         return new OntologySchema("1.0", List.of(
-                new PropertyDef("claim_status", "enum", List.of("normal", "breach"), true),
+                new PropertyDef("qualification_level", "enum", List.of("qualified", "probation"), true),
                 new PropertyDef("review_note", "string", List.of(), false)),
-                List.of(new EntityType("Request", null, List.of())),
+                List.of(new EntityType("Supplier", null, List.of())),
                 List.of(new RelationType("GOVERNS", null, null, null)));
     }
 
@@ -36,9 +36,9 @@ class OntologySchemaTest {
     @Test
     void closedSetPropertyRejectsUnlistedValue() {
         OntologySchema schema = schema();
-        assertTrue(schema.isAllowedValue("claim_status", "normal"));
-        assertFalse(schema.isAllowedValue("claim_status", "unknown"));
-        assertFalse(schema.isAllowedValue("missing_property", "normal"));
+        assertTrue(schema.isAllowedValue("qualification_level", "qualified"));
+        assertFalse(schema.isAllowedValue("qualification_level", "unknown"));
+        assertFalse(schema.isAllowedValue("missing_property", "qualified"));
     }
 
     @Test
@@ -50,6 +50,6 @@ class OntologySchemaTest {
     void requiredBindPropertiesFiltersByFlag() {
         List<PropertyDef> required = schema().requiredBindProperties();
         assertEquals(1, required.size());
-        assertEquals("claim_status", required.get(0).id());
+        assertEquals("qualification_level", required.get(0).id());
     }
 }

@@ -15,54 +15,54 @@ class OntologyShaclLiteTest {
 
     private static OntologySchema schema() {
         return new OntologySchema("1.0",
-                List.of(new PropertyDef("claim_amount", "number", List.of(), false),
-                        new PropertyDef("claim_status", "enum", List.of("normal", "breach"), true)),
-                List.of(new EntityType("Request", null, List.of("claim_amount")),
-                        new EntityType("LegalRequest", "Request", List.of()),
-                        new EntityType("Item", null, List.of()),
-                        new EntityType("Party", null, List.of())),
-                List.of(new RelationType("REQUEST_HAS_ITEM", "Request", "Item", 1)));
+                List.of(new PropertyDef("unit_price", "number", List.of(), false),
+                        new PropertyDef("qualification_level", "enum", List.of("qualified", "probation"), true)),
+                List.of(new EntityType("Supplier", null, List.of("unit_price")),
+                        new EntityType("StrategicSupplier", "Supplier", List.of()),
+                        new EntityType("Product", null, List.of()),
+                        new EntityType("Material", null, List.of())),
+                List.of(new RelationType("SUPPLIES", "Supplier", "Product", 1)));
     }
 
     @Test
     void subtypeWalksParentChain() {
         OntologySchema schema = schema();
-        assertTrue(schema.isSubtypeOf("LegalRequest", "Request"));
-        assertTrue(schema.isSubtypeOf("Request", "Request"));
-        assertTrue(!schema.isSubtypeOf("Party", "Request"));
+        assertTrue(schema.isSubtypeOf("StrategicSupplier", "Supplier"));
+        assertTrue(schema.isSubtypeOf("Supplier", "Supplier"));
+        assertTrue(!schema.isSubtypeOf("Material", "Supplier"));
     }
 
     @Test
     void relationDomainMustReferenceDefinedEntityType() {
         assertThrows(IllegalArgumentException.class, () -> new OntologySchema("1.0", List.of(),
-                List.of(new EntityType("Request", null, List.of())),
-                List.of(new RelationType("R", "Unknown", "Request", null))));
+                List.of(new EntityType("Supplier", null, List.of())),
+                List.of(new RelationType("R", "Unknown", "Supplier", null))));
     }
 
     @Test
     void entityTypeMustBeDefined() {
         KnowledgeValidationGate gate = new KnowledgeValidationGate(schema());
-        assertTrue(gate.validateEntityType("Request").isAccepted());
+        assertTrue(gate.validateEntityType("Supplier").isAccepted());
         assertEquals(ValidationOutcome.REJECT, gate.validateEntityType("Unknown").outcome());
     }
 
     @Test
     void relationRespectsDomainAndRangeWithSubtypes() {
         KnowledgeValidationGate gate = new KnowledgeValidationGate(schema());
-        assertTrue(gate.validateRelation("REQUEST_HAS_ITEM", "LegalRequest", "Item").isAccepted());
+        assertTrue(gate.validateRelation("SUPPLIES", "StrategicSupplier", "Product").isAccepted());
         assertEquals(ValidationOutcome.REJECT,
-                gate.validateRelation("REQUEST_HAS_ITEM", "Party", "Item").outcome());
+                gate.validateRelation("SUPPLIES", "Material", "Product").outcome());
         assertEquals(ValidationOutcome.REJECT,
-                gate.validateRelation("REQUEST_HAS_ITEM", "Request", "Party").outcome());
+                gate.validateRelation("SUPPLIES", "Supplier", "Material").outcome());
     }
 
     @Test
     void propertyValueMustMatchTypeAndClosedSet() {
         KnowledgeValidationGate gate = new KnowledgeValidationGate(schema());
-        assertTrue(gate.validatePropertyValue("claim_amount", "15000").isAccepted());
-        assertEquals(ValidationOutcome.REJECT, gate.validatePropertyValue("claim_amount", "abc").outcome());
-        assertTrue(gate.validatePropertyValue("claim_status", "normal").isAccepted());
+        assertTrue(gate.validatePropertyValue("unit_price", "15000").isAccepted());
+        assertEquals(ValidationOutcome.REJECT, gate.validatePropertyValue("unit_price", "abc").outcome());
+        assertTrue(gate.validatePropertyValue("qualification_level", "qualified").isAccepted());
         assertEquals(ValidationOutcome.REJECT,
-                gate.validatePropertyValue("claim_status", "unknown").outcome());
+                gate.validatePropertyValue("qualification_level", "unknown").outcome());
     }
 }

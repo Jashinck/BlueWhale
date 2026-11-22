@@ -80,9 +80,9 @@ class ContextUnitTest {
     void legalHoldShouldBlockErasure() {
         ContextUnit expired = ContextUnit.create(
                 UnitId.generate(), SCOPE, UnitKind.SEMANTIC, Origin.OBSERVED,
-                UnitContent.of("contract"), lifecycle(UnitState.EXPIRED),
+                UnitContent.of("product spec"), lifecycle(UnitState.EXPIRED),
                 new Ownership("compliance", "compliance", 365, true, "litigation hold"),
-                Trust.observed(0.9), Economy.initial(0.9), Provenance.ofSource("contract.pdf"),
+                Trust.observed(0.9), Economy.initial(0.9), Provenance.ofSource("product.pdf"),
                 Lineage.empty(), List.of());
 
         assertThrows(IllegalStateException.class, () -> expired.transition(

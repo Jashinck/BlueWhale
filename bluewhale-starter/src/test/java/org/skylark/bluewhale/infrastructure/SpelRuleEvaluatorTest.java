@@ -19,31 +19,31 @@ class SpelRuleEvaluatorTest {
 
     private final SpelRuleEvaluator evaluator = new SpelRuleEvaluator();
 
-    private static Rule amountRule() {
-        return new Rule(UnitId.generate(), "claim_amount", "#claim_amount > 2 * #baseline_amount",
+    private static Rule priceRule() {
+        return new Rule(UnitId.generate(), "unit_price", "#unit_price > 2 * #baseline_price",
                 RuleAction.SPECIAL_APPROVAL, "HIGH", EvidenceGrade.SOURCE,
-                List.of("claim_amount", "baseline_amount"), "v1", "amount_cap.md", RuleState.ACTIVE);
+                List.of("unit_price", "baseline_price"), "v1", "price_cap.md", RuleState.ACTIVE);
     }
 
     @Test
     void triggersWhenDepositExceedsTwoMonthsRent() {
-        RuleResult result = evaluator.evaluate(amountRule(),
-                FactSet.of(Map.of("claim_amount", 15000.0, "baseline_amount", 6000.0)));
+        RuleResult result = evaluator.evaluate(priceRule(),
+                FactSet.of(Map.of("unit_price", 15000.0, "baseline_price", 6000.0)));
         assertTrue(result.triggered());
         assertFalse(result.evidence().isEmpty());
     }
 
     @Test
     void doesNotTriggerWithinCap() {
-        RuleResult result = evaluator.evaluate(amountRule(),
-                FactSet.of(Map.of("claim_amount", 10000.0, "baseline_amount", 6000.0)));
+        RuleResult result = evaluator.evaluate(priceRule(),
+                FactSet.of(Map.of("unit_price", 10000.0, "baseline_price", 6000.0)));
         assertFalse(result.triggered());
     }
 
     @Test
     void missingRequiredFactIsNotTriggered() {
-        RuleResult result = evaluator.evaluate(amountRule(),
-                FactSet.of(Map.of("claim_amount", 15000.0)));
+        RuleResult result = evaluator.evaluate(priceRule(),
+                FactSet.of(Map.of("unit_price", 15000.0)));
         assertFalse(result.triggered());
         assertTrue(result.evidence().get(0).contains("missing facts"));
     }

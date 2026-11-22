@@ -1,7 +1,7 @@
 # BlueWhale 本体知识工程与规则引擎设计（P0）
 
 本文把"实体 / 属性 / 关系 / 规则"四产物与规则引擎落地到 BlueWhale，是 `KNOWLEDGE-CONSTRUCTION-DESIGN.md`（构建自动化）与 `KNOWLEDGE-CLOSED-LOOP-DESIGN.md`（萃取闭环）之后的**语义推理层**设计。
-适配场景：领域规则审查 Agent。核心区分：**本体 = TBox（概念/关系/约束），≠ RAG 知识库**；RAG 负责文档检索，本体负责统一语义、可审计推理、跨文档对齐。
+适配场景：供应链 / 商品主数据治理（示例：供应商准入与采购价审批）。核心区分：**本体 = TBox（概念/关系/约束），≠ RAG 知识库**；RAG 负责文档检索，本体负责统一语义、可审计推理、跨文档对齐。
 
 > 现状锚点：`domain/ontology`（`OntologySchema`/`PropertyDef`，YAML 启动校验）、`binds_property` 硬门、`KnowledgeValidationGate`、`UnitEdge`（双时态）、`ContextUnit`、`KnowledgeWorkflowEngine`、P3 萃取闭环已落地。
 > 缺口：无实体模型、无类型化关系实例、无规则模型与规则引擎、`entityTypes/relationTypes` 为扁平字符串、`by=PROPERTY_SET` 未实现。
@@ -37,7 +37,7 @@ record Entity(UnitId id, Scope scope, String entityType, String canonicalName,
               List<String> aliases, UnitId provenanceUnitId, Instant createdAt) {}
 ```
 - 规范实体 + 别名归并；`entityType` 受 TBox 约束。
-- **跨文档对齐 = 实体消解/共指**：主文档与关联文档中的"主体A/主体B/某公司"归并到同一规范实体。消解策略：别名匹配 + 属性键（如统一社会信用代码）+ 嵌入相似 + 人审兜底。
+- **跨文档对齐 = 实体消解/共指**：主文档与关联文档中的"供应商A/供应商B/某公司"归并到同一规范实体。消解策略：别名匹配 + 属性键（如统一社会信用代码）+ 嵌入相似 + 人审兜底。
 
 ### 1.3 关系 Relation（类型化实例）
 ```java
@@ -54,7 +54,7 @@ record Rule(UnitId id, String bindsProperty, String conditionExpr, RuleAction ac
             String sourcePage, RuleState state) {}
 enum RuleAction { SPECIAL_APPROVAL, RISK_FLAG, BLOCK, INFO }   // 审批/风险/红线/提示
 ```
-- `bindsProperty` 衔接 TBox；`conditionExpr` 是可执行谓词（如 `claim_amount > 2 * baseline_amount`）。
+- `bindsProperty` 衔接 TBox；`conditionExpr` 是可执行谓词（如 `unit_price > 2 * baseline_price`）。
 - `needs` 声明判定所需事实（对接 `requiredFacts`/待核实契约）；`grade` 区分源文/专家（专家级规则不得自动改写）。
 - 规则页存 Wiki 真源，经 ChangeRequest 治理，编译成 Rule。
 
@@ -103,7 +103,7 @@ ABox 事实层（实体级）
 ### 4.1 求值分档（对接判定式/检索式/生成式）
 | 档 | 机制 | 例 |
 |---|---|---|
-| 判定式 | **代码确定性求值** conditionExpr over FactSet | `claim_amount > 2*baseline_amount` → 审批 |
+| 判定式 | **代码确定性求值** conditionExpr over FactSet | `unit_price > 2*baseline_price` → 审批 |
 | 检索式 | `by=PROPERTY_SET` 取规则组，LLM 组内选条 + 代码门校验 | 口径解释类 |
 | 生成式 | LLM 报告成文 | 审查报告 |
 
@@ -155,18 +155,18 @@ record RuleResult(boolean triggered, List<String> evidence, String citation) {}
 
 ---
 
-## 7. 端到端验证实例：申报金额审批
+## 7. 端到端验证实例：供应链采购价审批
 
-TBox：`claim_amount`(number)、`baseline_amount`(number)、关系 `REQUEST_HAS_ITEM`；规则页 `amount_cap.md`：
+场景：供应商商品采购价超过基准价 2 倍需特批。TBox 实体 `Supplier`/`Product`，关系 `SUPPLIES`(Supplier→Product)；属性 `unit_price`(number)、`baseline_price`(number)；规则页 `price_cap.md`：
 ```yaml
-bindsProperty: claim_amount
+bindsProperty: unit_price
 grade: SOURCE
-needs: [claim_amount, baseline_amount]
-condition: claim_amount > 2 * baseline_amount
+needs: [unit_price, baseline_price]
+condition: unit_price > 2 * baseline_price
 action: SPECIAL_APPROVAL
 ```
-流程：文档抽取 `claim_amount=15000, baseline_amount=6000` → FactSet → 判定式求值 `15000 > 12000` → **触发审批** → 审批项清单（citation 回链 amount_cap.md + 原文 span）→ 跨文档对齐核验基准金额。
-回归用例：`claim_amount=15000,baseline_amount=6000 → 审批`、`claim_amount=10000,baseline_amount=6000 → 不触发`，固化进回归门。
+流程：从采购文档抽取 `unit_price=15000, baseline_price=6000` → FactSet → 判定式求值 `15000 > 12000` → **触发特批** → 审批项清单（citation 回链 price_cap.md + 原文 span）→ 跨文档对齐核验基准价。
+回归用例：`unit_price=15000,baseline_price=6000 → 审批`、`unit_price=10000,baseline_price=6000 → 不触发`，固化进回归门。
 
 ---
 
@@ -180,7 +180,7 @@ action: SPECIAL_APPROVAL
 | P0.4 | 类型化关系抽取 | 关系满足 domain/range |
 | P0.5 | Rule 模型 + 规则页治理 + SpEL 求值器 | 判定式确定性求值 + 证据 |
 | P0.6 | by=PROPERTY_SET 取规则组 | 按属性确定性取规则 |
-| P0.7 | 端到端：申报金额审批用例 + 回归门 | 审批触发/不触发各一条回归 |
+| P0.7 | 端到端：采购价审批用例 + 回归门 | 审批触发/不触发各一条回归 |
 
 ---
 

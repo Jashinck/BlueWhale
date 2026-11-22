@@ -48,7 +48,7 @@ class KnowledgeWorkflowEngineTest {
     private static final Actor HUMAN = new Actor("reviewer-1", ActorType.HUMAN);
     private static final Actor SYSTEM = Actor.system("bot");
     private static final OntologySchema ONTOLOGY = new OntologySchema("1.0",
-            List.of(new PropertyDef("claim_status", "enum", List.of("normal"), true)),
+            List.of(new PropertyDef("qualification_level", "enum", List.of("qualified"), true)),
             List.of(), List.of());
 
     private InMemoryContextUnitRepository unitRepository;
@@ -71,7 +71,7 @@ class KnowledgeWorkflowEngineTest {
         wikiStore = new FakeWikiStore();
         ConnectorPort connector = uri -> new ConnectorPort.FetchedContent(uri, "源文档内容", "sha256:src");
         ClaimExtractionPort extractor = text -> List.of(Claim.source(UnitId.generate(),
-                "正常终止应退还申报金额", new EvidenceSpan("src", 0, 5), "claim_status"));
+                "合格供应商按标准周期供货", new EvidenceSpan("src", 0, 5), "qualification_level"));
         OntologyPort ontologyPort = () -> ONTOLOGY;
         engine = new KnowledgeWorkflowEngine(connector, wikiStore, Optional.of(extractor), ontologyPort,
                 ingest, govern, workflows, () -> NOW);

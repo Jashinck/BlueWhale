@@ -34,6 +34,6 @@ class ApplicationContextSmokeTest {
         assertNotNull(workflowEngine);
         assertNotNull(wikiStorePort);
         assertNotNull(connectorPort);
-        assertTrue(ontologyPort.load().hasProperty("claim_status"));
+        assertTrue(ontologyPort.load().hasProperty("qualification_level"));
     }
 }
