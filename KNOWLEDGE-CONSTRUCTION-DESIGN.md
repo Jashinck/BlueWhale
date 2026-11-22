@@ -16,7 +16,7 @@
 | ② | Wiki 真源载体 | **Git 仓库** | md 版本化 + 天然 diff + 审计 + 回滚；WikiPatch 即 git diff |
 | ③ | Ontology 存储 | **YAML 同仓 + 启动校验** | 与 Wiki 同仓库版本化，启动 fail-fast + CI 检查 |
 | ④ | 抽取模型 | **复用 Langur 矩阵经 `ExtractionPort`** | 编排器不重做模型网关，LLM 推理委托 Langur |
-| ⑤ | 首个验证实例 | **供应链 / 商品主数据 Pack** | 以采购价阈值误报为首个回归用例 |
+| ⑤ | 首个验证实例 | **物流 / 司货双端撮合 Pack** | 以载重阈值误报为首个回归用例 |
 | ⑥ | 首期切入 | **P1 构建自动化**（P0 数据前置随附） | 先跑通"源 → Wiki → ContextUnit" |
 
 **①+④ 的合取含义**：BlueWhale 内嵌编排器负责**工作流控制 + 确定性校验 + 状态闸门**；LLM 推理经 `ExtractionPort` 委托 Langur 模型矩阵（不重做网关）；Langur 仍负责消费侧装配。知识工程因此在 BlueWhale 内自包含，可被任意消费方复用。这落在 BlueWhale 既有的写路径职责内（总体设计 §3），不违背"机制/编排"大边界，只是把**知识工程侧的编排**收归 BlueWhale。
@@ -145,16 +145,16 @@ ingest → parse → segment → extract(LLM, Ontology约束) → normalize/disa
 | 1.6 | 内嵌编排器骨架（工作流实例持久化 + 人审断点） | 构建工作流可暂停/恢复 |
 | 1.7 | `IngestContextUseCase` 接编排器，抽取经 `ExtractionPort` | 一份源文档自动走完到 ChangeRequest(ADD) |
 
-## 9. 验证实例：供应链 / 商品主数据 Pack
+## 9. 验证实例：物流 / 司货双端撮合 Pack
 
-以采购价阈值误报为首个回归用例：发布前应被"同属性口径冲突检查"拦下。Pack 提供示例本体（属性轴/规则模板/阈值/评测集）+ 消费方适配器；内核不改。
+以载重阈值误报为首个回归用例：发布前应被"同属性口径冲突检查"拦下。Pack 提供示例本体（属性轴/规则模板/阈值/评测集）+ 消费方适配器；内核不改。
 
-本体骨架（可复用 GS1 / GPC / UNSPSC / eCl@ss 等商品分类标准）：
-- 实体：Supplier（供应商）、Product（商品）、Material（物料）、Category（品类）、Qualification（资质）。
-- 关系：SUPPLIES（供应商→商品）、IN_CATEGORY（商品→品类）、HAS_MATERIAL（商品→物料）、SUBSTITUTE_OF（物料→物料）。
-- 属性：qualification_level（资质等级）、min_credit_score、unit_price、baseline_price。
-- 规则示例：采购价超基准 2 倍→特批；资质临期→风险预警；高危物料→准入审批。
-- 多跳影响：供应商资质到期 → 波及其所供全部商品 → 触发商品准入复核。
+本体骨架（可复用物流术语国标 GB/T 18354、车辆类型枚举、UN/LOCODE 线路编码等）：
+- 实体：Driver（司机）、Vehicle（车辆）、Cargo（货源）、Route（线路）、Qualification（资质）。
+- 关系：MATCHES（司机→货源，撮合）、ON_ROUTE（货源→线路）、ASSIGNED_VEHICLE（货源→车辆）、VEHICLE_SUBSTITUTE（车辆→车辆）。
+- 属性：qualification_level（资质等级）、driver_credit_score（司机信用分）、cargo_weight（货重）、vehicle_capacity（额定载重）。
+- 规则示例：货重超额定载重 2 倍→特批（严重超载）；资质临期→风险预警；危运货源→需危运资质。
+- 多跳影响：司机资质到期 → 波及其可撮合的全部货源 → 触发撮合资格复核。
 
 ## 10. 与既有文档/边界的关系
 

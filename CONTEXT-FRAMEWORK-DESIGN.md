@@ -681,10 +681,10 @@ stateDiagram-v2
 派生链必须显式存储：
 
 ```
-source 采购管理制度（3.2 版）
+source 运输管理制度（3.2 版）
   └─ segment 第3章-第12条-第2款
-       └─ claim r-8801 采购文档合规审核阈值
-            └─ distilled 采购审批要点摘要
+       └─ claim r-8801 运输文档合规审核阈值
+            └─ distilled 运输审批要点摘要
                  └─ skill 文档审查 checklist
 ```
 
@@ -879,7 +879,7 @@ ChangeRequest 类型为 ADD、REVISE、DEPRECATE、REBIND、ONTOLOGY、RECLASS�
 
 新增 `bw_signal`、`bw_attribution`、`bw_change_request`、`bw_regression_case` 四张表，`bw_publish_batch` 增加 `manifest_hash` 和 `regression_run_id`。
 
-框架内核提供信号、归因、变更单、回归、发布传播和 `reportSignal` 契约。领域包提供本体、规则模板、阈值、评测集和消费方适配器。供应链 / 商品主数据只是其中一个验证实例。
+框架内核提供信号、归因、变更单、回归、发布传播和 `reportSignal` 契约。领域包提供本体、规则模板、阈值、评测集和消费方适配器。物流 / 司货双端撮合只是其中一个验证实例。
 
 闭环建设与整体实施计划并行：先完成版本与信号，再统一写入口，随后实现归因与草稿、影响面与防震荡，最后验证领域包推广。
 

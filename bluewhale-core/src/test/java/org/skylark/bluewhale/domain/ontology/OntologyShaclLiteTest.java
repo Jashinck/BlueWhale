@@ -15,52 +15,52 @@ class OntologyShaclLiteTest {
 
     private static OntologySchema schema() {
         return new OntologySchema("1.0",
-                List.of(new PropertyDef("unit_price", "number", List.of(), false),
+                List.of(new PropertyDef("cargo_weight", "number", List.of(), false),
                         new PropertyDef("qualification_level", "enum", List.of("qualified", "probation"), true)),
-                List.of(new EntityType("Supplier", null, List.of("unit_price")),
-                        new EntityType("StrategicSupplier", "Supplier", List.of()),
-                        new EntityType("Product", null, List.of()),
-                        new EntityType("Material", null, List.of())),
-                List.of(new RelationType("SUPPLIES", "Supplier", "Product", 1)));
+                List.of(new EntityType("Driver", null, List.of("cargo_weight")),
+                        new EntityType("StrategicDriver", "Driver", List.of()),
+                        new EntityType("Cargo", null, List.of()),
+                        new EntityType("Vehicle", null, List.of())),
+                List.of(new RelationType("MATCHES", "Driver", "Cargo", 1)));
     }
 
     @Test
     void subtypeWalksParentChain() {
         OntologySchema schema = schema();
-        assertTrue(schema.isSubtypeOf("StrategicSupplier", "Supplier"));
-        assertTrue(schema.isSubtypeOf("Supplier", "Supplier"));
-        assertTrue(!schema.isSubtypeOf("Material", "Supplier"));
+        assertTrue(schema.isSubtypeOf("StrategicDriver", "Driver"));
+        assertTrue(schema.isSubtypeOf("Driver", "Driver"));
+        assertTrue(!schema.isSubtypeOf("Vehicle", "Driver"));
     }
 
     @Test
     void relationDomainMustReferenceDefinedEntityType() {
         assertThrows(IllegalArgumentException.class, () -> new OntologySchema("1.0", List.of(),
-                List.of(new EntityType("Supplier", null, List.of())),
-                List.of(new RelationType("R", "Unknown", "Supplier", null))));
+                List.of(new EntityType("Driver", null, List.of())),
+                List.of(new RelationType("R", "Unknown", "Driver", null))));
     }
 
     @Test
     void entityTypeMustBeDefined() {
         KnowledgeValidationGate gate = new KnowledgeValidationGate(schema());
-        assertTrue(gate.validateEntityType("Supplier").isAccepted());
+        assertTrue(gate.validateEntityType("Driver").isAccepted());
         assertEquals(ValidationOutcome.REJECT, gate.validateEntityType("Unknown").outcome());
     }
 
     @Test
     void relationRespectsDomainAndRangeWithSubtypes() {
         KnowledgeValidationGate gate = new KnowledgeValidationGate(schema());
-        assertTrue(gate.validateRelation("SUPPLIES", "StrategicSupplier", "Product").isAccepted());
+        assertTrue(gate.validateRelation("MATCHES", "StrategicDriver", "Cargo").isAccepted());
         assertEquals(ValidationOutcome.REJECT,
-                gate.validateRelation("SUPPLIES", "Material", "Product").outcome());
+                gate.validateRelation("MATCHES", "Vehicle", "Cargo").outcome());
         assertEquals(ValidationOutcome.REJECT,
-                gate.validateRelation("SUPPLIES", "Supplier", "Material").outcome());
+                gate.validateRelation("MATCHES", "Driver", "Vehicle").outcome());
     }
 
     @Test
     void propertyValueMustMatchTypeAndClosedSet() {
         KnowledgeValidationGate gate = new KnowledgeValidationGate(schema());
-        assertTrue(gate.validatePropertyValue("unit_price", "15000").isAccepted());
-        assertEquals(ValidationOutcome.REJECT, gate.validatePropertyValue("unit_price", "abc").outcome());
+        assertTrue(gate.validatePropertyValue("cargo_weight", "15000").isAccepted());
+        assertEquals(ValidationOutcome.REJECT, gate.validatePropertyValue("cargo_weight", "abc").outcome());
         assertTrue(gate.validatePropertyValue("qualification_level", "qualified").isAccepted());
         assertEquals(ValidationOutcome.REJECT,
                 gate.validatePropertyValue("qualification_level", "unknown").outcome());

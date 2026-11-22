@@ -27,19 +27,19 @@ class GitWikiStoreAdapterTest {
         GitWikiStoreAdapter store = new GitWikiStoreAdapter(tempDir.resolve("wiki"));
         WikiFrontmatter frontmatter = new WikiFrontmatter("qualification_level", EvidenceGrade.SOURCE,
                 NOW, "generic", "v1", List.of("amount"), List.of("amount"));
-        WikiPage page = new WikiPage("rules/price_cap.md", frontmatter, "# 采购价\n合格供应商正常供货。", "sha256:input");
+        WikiPage page = new WikiPage("rules/overload_cap.md", frontmatter, "# 载重\n合格司机正常承运。", "sha256:input");
 
         store.write(page);
 
-        assertTrue(store.exists("rules/price_cap.md"));
-        WikiPage read = store.read("rules/price_cap.md");
+        assertTrue(store.exists("rules/overload_cap.md"));
+        WikiPage read = store.read("rules/overload_cap.md");
         assertEquals("qualification_level", read.frontmatter().bindsProperty());
         assertEquals(EvidenceGrade.SOURCE, read.frontmatter().grade());
         assertEquals(NOW, read.frontmatter().effectiveFrom());
         assertEquals(List.of("amount"), read.frontmatter().needs());
-        assertEquals("# 采购价\n合格供应商正常供货。", read.markdown());
+        assertEquals("# 载重\n合格司机正常承运。", read.markdown());
         assertTrue(read.sourceHash().startsWith("sha256:"));
-        assertEquals(List.of("rules/price_cap.md"), store.listPages());
+        assertEquals(List.of("rules/overload_cap.md"), store.listPages());
     }
 
     @Test

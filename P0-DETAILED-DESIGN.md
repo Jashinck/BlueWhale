@@ -32,7 +32,7 @@ ResolveEntitiesUseCase.resolve(EntityMention mention, Scope scope, UnitId source
 - 抽取适配器 `OpenAICompatEntityExtractionAdapter`（extract 模块，仿 ClaimExtraction）：LLM 返回 `{name, entityType, aliases[], quote}`，quote 定位 evidenceSpan；entityType 须 ∈ TBox（SHACL-lite 校验，非法丢弃）。
 
 ### 验收
-主文档"供应商A=某某实业"与关联文档"供应商B=某某实业"归并到同一 Entity；别名集合并。
+主文档"司机A=某某物流"与关联文档"司机B=某某物流"归并到同一 Entity；别名集合并。
 
 ---
 
@@ -51,7 +51,7 @@ ExtractRelationsUseCase.extract(String sourceText, Scope scope, UnitId sourceUni
 - `OpenAICompatRelationExtractionAdapter`：LLM 返回 `{from, to, relationType, quote}`；relationType ∈ TBox。
 
 ### 验收
-`SUPPLIES(Request, Item)` 通过；`SUPPLIES(Party, Item)` 因 domain 不符被拒。
+`MATCHES(Request, Item)` 通过；`MATCHES(Party, Item)` 因 domain 不符被拒。
 
 ---
 
@@ -84,8 +84,8 @@ interface RuleEvaluator { RuleResult evaluate(Rule rule, FactSet facts); }
 ```
 机制：
 - `SimpleEvaluationContext.forReadOnlyDataBinding().build()`（禁类型引用/构造/反射，只读）。
-- 每个 fact 设为 SpEL 变量：`context.setVariable("unit_price", 15000.0)`。
-- **conditionExpr 用 SpEL 变量语法**：`#unit_price > 2 * #baseline_price`。
+- 每个 fact 设为 SpEL 变量：`context.setVariable("cargo_weight", 15000.0)`。
+- **conditionExpr 用 SpEL 变量语法**：`#cargo_weight > 2 * #vehicle_capacity`。
 - `parser.parseExpression(conditionExpr).getValue(context, Boolean.class)`。
 - needs 不全 → `RuleResult(triggered=false, evidence=["missing facts: ..."])`（待核实，不误判）。
 - 求值异常 → triggered=false + 记录原因（不抛断流程）。
@@ -100,7 +100,7 @@ interface RuleRepository { void save(Rule); Optional<Rule> findById(UnitId);
 - `EvaluateRulesUseCase.evaluate(List<Rule> rules, FactSet facts) → List<RuleResult>`（仅触发项可筛）。
 
 ### 验收
-`#unit_price > 2 * #baseline_price`，facts{15000, 6000} → triggered；{10000, 6000} → 不触发；缺 baseline_price → 待核实不触发。
+`#cargo_weight > 2 * #vehicle_capacity`，facts{15000, 6000} → triggered；{10000, 6000} → 不触发；缺 vehicle_capacity → 待核实不触发。
 
 ---
 
@@ -116,23 +116,23 @@ record RuleGroup(String releaseId, List<Rule> rules) {}
 - REST：`POST /api/knowledge/rules/by-property`。
 
 ### 验收
-props={unit_price} → 返回 price_cap 规则；无关属性 → 空。
+props={cargo_weight} → 返回 overload_cap 规则；无关属性 → 空。
 
 ---
 
-## P0.7 端到端：采购价审批 + 回归门
+## P0.7 端到端：超载撮合审批 + 回归门
 
 流程：
 ```
-抽取 PropertyValue(unit_price=15000, baseline_price=6000, entity=Request)
+抽取 PropertyValue(cargo_weight=15000, vehicle_capacity=6000, entity=Request)
   → FactSet.fromPropertyValues
-  → ResolveByPropertyUseCase({unit_price, baseline_price}) → price_cap 规则
+  → ResolveByPropertyUseCase({cargo_weight, vehicle_capacity}) → overload_cap 规则
   → EvaluateRulesUseCase → triggered(SPECIAL_APPROVAL)
-  → 审批项清单（citation=price_cap.md + 事实证据）
+  → 审批项清单（citation=overload_cap.md + 事实证据）
 ```
 回归用例（进 RegressionUseCase 缺陷集）：
-- `{unit_price:15000, baseline_price:6000}` → 审批触发。
-- `{unit_price:10000, baseline_price:6000}` → 不触发。
+- `{cargo_weight:15000, vehicle_capacity:6000}` → 审批触发。
+- `{cargo_weight:10000, vehicle_capacity:6000}` → 不触发。
 REST：`POST /api/knowledge/evaluate`（body: facts + scope）→ 触发规则清单。
 
 ---

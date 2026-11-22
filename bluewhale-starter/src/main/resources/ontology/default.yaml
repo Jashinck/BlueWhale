@@ -4,36 +4,37 @@ properties:
     type: enum
     values: [qualified, probation, suspended]
     bindsRequired: true
-  - id: min_credit_score
+  - id: driver_credit_score
     type: number
     bindsRequired: true
-  - id: unit_price
+  - id: cargo_weight
     type: number
     bindsRequired: false
-  - id: baseline_price
+  - id: vehicle_capacity
     type: number
     bindsRequired: false
   - id: review_note
     type: string
     bindsRequired: false
 entityTypes:
-  - id: Supplier
-    properties: [qualification_level, min_credit_score]
-  - id: Product
-    properties: [unit_price, baseline_price]
-  - id: Material
-  - id: Category
+  - id: Driver
+    properties: [qualification_level, driver_credit_score]
+  - id: Cargo
+    properties: [cargo_weight]
+  - id: Vehicle
+    properties: [vehicle_capacity]
+  - id: Route
 relationTypes:
-  - id: SUPPLIES
-    domain: Supplier
-    range: Product
-  - id: IN_CATEGORY
-    domain: Product
-    range: Category
-  - id: HAS_MATERIAL
-    domain: Product
-    range: Material
-  - id: SUBSTITUTE_OF
-    domain: Material
-    range: Material
+  - id: MATCHES
+    domain: Driver
+    range: Cargo
+  - id: ON_ROUTE
+    domain: Cargo
+    range: Route
+  - id: ASSIGNED_VEHICLE
+    domain: Cargo
+    range: Vehicle
+  - id: VEHICLE_SUBSTITUTE
+    domain: Vehicle
+    range: Vehicle
     maxCardinality: 1

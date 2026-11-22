@@ -71,7 +71,7 @@ class KnowledgeWorkflowEngineTest {
         wikiStore = new FakeWikiStore();
         ConnectorPort connector = uri -> new ConnectorPort.FetchedContent(uri, "源文档内容", "sha256:src");
         ClaimExtractionPort extractor = text -> List.of(Claim.source(UnitId.generate(),
-                "合格供应商按标准周期供货", new EvidenceSpan("src", 0, 5), "qualification_level"));
+                "合格司机按标准载重承运", new EvidenceSpan("src", 0, 5), "qualification_level"));
         OntologyPort ontologyPort = () -> ONTOLOGY;
         engine = new KnowledgeWorkflowEngine(connector, wikiStore, Optional.of(extractor), ontologyPort,
                 ingest, govern, workflows, () -> NOW);

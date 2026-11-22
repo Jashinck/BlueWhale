@@ -21,9 +21,9 @@ class KnowledgeValidationGateTest {
     private static final KnowledgeValidationGate GATE = new KnowledgeValidationGate(ONTOLOGY);
 
     private static WikiPage page(String bindsProperty) {
-        return new WikiPage("rules/price_cap.md",
+        return new WikiPage("rules/overload_cap.md",
                 new WikiFrontmatter(bindsProperty, EvidenceGrade.SOURCE, NOW, null, "v1", null, null),
-                "# 采购价", "hash");
+                "# 载重", "hash");
     }
 
     @Test

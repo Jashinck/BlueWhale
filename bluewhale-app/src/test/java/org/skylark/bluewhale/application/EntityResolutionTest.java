@@ -30,28 +30,28 @@ class EntityResolutionTest {
 
     @Test
     void crossDocumentMentionsResolveToSameEntity() {
-        Entity supplierA = resolve.resolve(new EntityMention("某某实业有限公司", "Material", List.of("供应商A"), null),
+        Entity supplierA = resolve.resolve(new EntityMention("某某物流有限公司", "Vehicle", List.of("司机A"), null),
                 SCOPE, UnitId.generate());
-        Entity supplierB = resolve.resolve(new EntityMention("供应商A", "Material", List.of("供应商B"), null),
+        Entity supplierB = resolve.resolve(new EntityMention("司机A", "Vehicle", List.of("司机B"), null),
                 SCOPE, UnitId.generate());
 
         assertEquals(supplierA.id(), supplierB.id());
         assertEquals(1, entityRepository.findAll().size());
-        assertTrue(supplierB.matchesAlias("供应商B"));
-        assertTrue(supplierB.matchesAlias("某某实业有限公司"));
+        assertTrue(supplierB.matchesAlias("司机B"));
+        assertTrue(supplierB.matchesAlias("某某物流有限公司"));
     }
 
     @Test
     void distinctEntitiesAreNotMerged() {
-        resolve.resolve(new EntityMention("甲供应商", "Material", List.of(), null), SCOPE, UnitId.generate());
-        resolve.resolve(new EntityMention("乙供应商", "Material", List.of(), null), SCOPE, UnitId.generate());
+        resolve.resolve(new EntityMention("甲司机", "Vehicle", List.of(), null), SCOPE, UnitId.generate());
+        resolve.resolve(new EntityMention("乙司机", "Vehicle", List.of(), null), SCOPE, UnitId.generate());
         assertEquals(2, entityRepository.findAll().size());
     }
 
     @Test
     void differentTypeIsNotMergedEvenWithSameName() {
-        resolve.resolve(new EntityMention("某某", "Material", List.of(), null), SCOPE, UnitId.generate());
-        resolve.resolve(new EntityMention("某某", "Supplier", List.of(), null), SCOPE, UnitId.generate());
+        resolve.resolve(new EntityMention("某某", "Vehicle", List.of(), null), SCOPE, UnitId.generate());
+        resolve.resolve(new EntityMention("某某", "Driver", List.of(), null), SCOPE, UnitId.generate());
         assertEquals(2, entityRepository.findAll().size());
     }
 }

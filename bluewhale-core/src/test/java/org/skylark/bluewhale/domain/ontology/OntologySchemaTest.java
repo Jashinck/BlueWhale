@@ -15,7 +15,7 @@ class OntologySchemaTest {
         return new OntologySchema("1.0", List.of(
                 new PropertyDef("qualification_level", "enum", List.of("qualified", "probation"), true),
                 new PropertyDef("review_note", "string", List.of(), false)),
-                List.of(new EntityType("Supplier", null, List.of())),
+                List.of(new EntityType("Driver", null, List.of())),
                 List.of(new RelationType("GOVERNS", null, null, null)));
     }
 

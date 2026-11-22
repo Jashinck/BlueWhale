@@ -20,12 +20,12 @@ class YamlOntologyAdapterTest {
                 values: [qualified, probation, suspended]
                 bindsRequired: true
             entityTypes:
-              - id: Supplier
-              - id: Product
+              - id: Driver
+              - id: Cargo
             relationTypes:
-              - id: SUPPLIES
-                domain: Supplier
-                range: Product
+              - id: MATCHES
+                domain: Driver
+                range: Cargo
             """;
 
     @Test
@@ -42,7 +42,7 @@ class YamlOntologyAdapterTest {
     void loadsDefaultResource() {
         OntologySchema schema = new YamlOntologyAdapter("ontology/default.yaml").load();
         assertTrue(schema.hasProperty("qualification_level"));
-        assertTrue(schema.hasProperty("min_credit_score"));
+        assertTrue(schema.hasProperty("driver_credit_score"));
     }
 
     @Test

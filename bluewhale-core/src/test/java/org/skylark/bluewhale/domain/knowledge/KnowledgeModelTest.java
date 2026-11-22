@@ -64,13 +64,13 @@ class KnowledgeModelTest {
     @Test
     void wikiPatchRequiresDiff() {
         assertThrows(IllegalArgumentException.class, () ->
-                new WikiPatch(WikiPatchType.MODIFY, "rules/price_cap.md", " ", "hash", List.of()));
+                new WikiPatch(WikiPatchType.MODIFY, "rules/overload_cap.md", " ", "hash", List.of()));
     }
 
     @Test
     void wikiPageRequiresSourceHash() {
         WikiFrontmatter frontmatter = new WikiFrontmatter("p", EvidenceGrade.SOURCE, NOW, null, "v1", null, null);
         assertThrows(IllegalArgumentException.class, () ->
-                new WikiPage("rules/price_cap.md", frontmatter, "# 采购价", " "));
+                new WikiPage("rules/overload_cap.md", frontmatter, "# 载重", " "));
     }
 }

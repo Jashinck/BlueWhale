@@ -18,29 +18,29 @@ class ABoxModelTest {
 
     @Test
     void entityMatchesCanonicalNameAndAliases() {
-        Entity entity = new Entity(UnitId.generate(), SCOPE, "Material", "某某实业有限公司",
-                List.of("供应商A", "供应商B"), null, NOW);
-        assertTrue(entity.matchesAlias("某某实业有限公司"));
-        assertTrue(entity.matchesAlias("供应商A"));
+        Entity entity = new Entity(UnitId.generate(), SCOPE, "Vehicle", "某某物流有限公司",
+                List.of("司机A", "司机B"), null, NOW);
+        assertTrue(entity.matchesAlias("某某物流有限公司"));
+        assertTrue(entity.matchesAlias("司机A"));
         assertFalse(entity.matchesAlias("无关公司"));
     }
 
     @Test
     void entityRequiresCanonicalName() {
         assertThrows(IllegalArgumentException.class, () ->
-                new Entity(UnitId.generate(), SCOPE, "Material", " ", List.of(), null, NOW));
+                new Entity(UnitId.generate(), SCOPE, "Vehicle", " ", List.of(), null, NOW));
     }
 
     @Test
     void sourcePropertyValueRequiresEvidenceSpan() {
         assertThrows(IllegalArgumentException.class, () -> new PropertyValue(UnitId.generate(),
-                UnitId.generate(), "unit_price", "15000", EvidenceGrade.SOURCE, null, null));
+                UnitId.generate(), "cargo_weight", "15000", EvidenceGrade.SOURCE, null, null));
     }
 
     @Test
     void relationFactIsBiTemporal() {
         RelationFact fact = new RelationFact(UnitId.generate(), UnitId.generate(), UnitId.generate(),
-                "SUPPLIES", NOW.minusSeconds(60), NOW.plusSeconds(60), null, null);
+                "MATCHES", NOW.minusSeconds(60), NOW.plusSeconds(60), null, null);
         assertTrue(fact.isEffectiveAt(NOW));
         assertFalse(fact.isEffectiveAt(NOW.plusSeconds(120)));
     }

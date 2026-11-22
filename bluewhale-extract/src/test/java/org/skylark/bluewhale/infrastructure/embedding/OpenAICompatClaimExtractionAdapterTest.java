@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OpenAICompatClaimExtractionAdapterTest {
 
-    private static final String SOURCE = "合格供应商按标准周期供货。违约时不予退还。";
+    private static final String SOURCE = "合格司机按标准载重承运。违约时不予退还。";
     private static final OntologySchema ONTOLOGY = new OntologySchema("1.0",
             List.of(new PropertyDef("qualification_level", "enum", List.of("qualified"), true)),
             List.of(), List.of());
@@ -29,14 +29,14 @@ class OpenAICompatClaimExtractionAdapterTest {
 
     @Test
     void locatableQuoteBecomesSourceClaimWithSpan() {
-        String json = "[{\"text\":\"正常终止退还采购价\",\"quote\":\"合格供应商按标准周期供货\",\"bindsProperty\":\"qualification_level\"}]";
+        String json = "[{\"text\":\"正常终止退还载重\",\"quote\":\"合格司机按标准载重承运\",\"bindsProperty\":\"qualification_level\"}]";
         List<Claim> claims = adapter("").parseClaims(json, SOURCE);
         assertEquals(1, claims.size());
         Claim claim = claims.get(0);
         assertEquals(EvidenceGrade.SOURCE, claim.grade());
         assertEquals("qualification_level", claim.bindsProperty());
         assertEquals(0, claim.evidenceSpan().start());
-        assertEquals("合格供应商按标准周期供货".length(), claim.evidenceSpan().end());
+        assertEquals("合格司机按标准载重承运".length(), claim.evidenceSpan().end());
     }
 
     @Test

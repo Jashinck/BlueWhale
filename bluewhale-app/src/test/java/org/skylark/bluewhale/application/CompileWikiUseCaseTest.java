@@ -46,9 +46,9 @@ class CompileWikiUseCaseTest {
     }
 
     private static WikiPage page(String bindsProperty) {
-        return new WikiPage("rules/price_cap.md",
+        return new WikiPage("rules/overload_cap.md",
                 new WikiFrontmatter(bindsProperty, EvidenceGrade.SOURCE, NOW, null, "v1", null, null),
-                "# 采购价退还规则\n合格供应商按标准周期供货。", "sha256:abc");
+                "# 载重退还规则\n合格司机按标准载重承运。", "sha256:abc");
     }
 
     @Test

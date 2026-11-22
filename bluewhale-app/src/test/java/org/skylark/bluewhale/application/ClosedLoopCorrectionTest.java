@@ -70,7 +70,7 @@ class ClosedLoopCorrectionTest {
         regression = new RegressionUseCase(regressionCaseRepository, resolve, unitRepository);
         // 初始知识入库（ADD 走完整治理链）
         IngestResult submitted = ingest.submit(new IngestCommand("trace-1", "author-1", SCOPE,
-                "owner-1", "compliance", "采购价应退还", "policy.md"));
+                "owner-1", "compliance", "载重应退还", "policy.md"));
         UnitId crId = UnitId.of(submitted.crId());
         decide(crId, ChangeRequestDecision.Action.SUBMIT, null);
         decide(crId, ChangeRequestDecision.Action.APPROVE, null);
@@ -90,7 +90,7 @@ class ClosedLoopCorrectionTest {
     @Test
     void humanCorrectionFlowsThroughTheFullClosedLoop() {
         Signal signal = Signal.report("trace-2", SignalKind.EDIT, initialUnitId, null,
-                "HIGH", "采购价应在7个工作日内退还", "reviewer-1", NOW);
+                "HIGH", "载重应在7个工作日内退还", "reviewer-1", NOW);
         recordSignal.record(signal);
 
         Attribution attribution = attributeSignal.attribute(signal,
@@ -118,7 +118,7 @@ class ClosedLoopCorrectionTest {
                 .lifecycle().state());
         ContextUnit revised = unitRepository.findById(newUnitId).orElseThrow();
         assertEquals(UnitState.ACTIVE, revised.lifecycle().state());
-        assertEquals("采购价应在7个工作日内退还", revised.content().abstractText());
+        assertEquals("载重应在7个工作日内退还", revised.content().abstractText());
         assertTrue(revised.lineage().derivedFrom().contains(initialUnitId));
     }
 
