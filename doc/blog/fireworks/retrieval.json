@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "mode": "flowchart",
+  "template_type": "flowchart",
+  "style": 1,
+  "quality_profile": "showcase",
+  "text_policy": "strict",
+  "width": 1240,
+  "height": 760,
+  "title": "读路径 · 供给面七步",
+  "subtitle": "权限在召回前生效 · EMPTY 是正确答案 · 默认 0 次 LLM · trace 可回放",
+  "nodes": [
+    {
+      "id": "gate",
+      "kind": "rect",
+      "x": 60,
+      "y": 140,
+      "width": 160,
+      "height": 60,
+      "label": "意图门控",
+      "flat": true
+    },
+    {
+      "id": "perm",
+      "kind": "rect",
+      "x": 260,
+      "y": 140,
+      "width": 160,
+      "height": 60,
+      "label": "权限裁剪",
+      "sublabel": "召回前生效",
+      "flat": true
+    },
+    {
+      "id": "recall",
+      "kind": "double_rect",
+      "x": 460,
+      "y": 140,
+      "width": 160,
+      "height": 60,
+      "label": "多路召回",
+      "fill": "#dcfce7",
+      "stroke": "#15803d"
+    },
+    {
+      "id": "rrf",
+      "kind": "rect",
+      "x": 660,
+      "y": 140,
+      "width": 160,
+      "height": 60,
+      "label": "RRF 融合",
+      "flat": true
+    },
+    {
+      "id": "rerank",
+      "kind": "rect",
+      "x": 660,
+      "y": 330,
+      "width": 160,
+      "height": 60,
+      "label": "状态重排",
+      "flat": true
+    },
+    {
+      "id": "mmr",
+      "kind": "rect",
+      "x": 460,
+      "y": 330,
+      "width": 160,
+      "height": 60,
+      "label": "MMR 去冗",
+      "flat": true
+    },
+    {
+      "id": "budget",
+      "kind": "rect",
+      "x": 260,
+      "y": 330,
+      "width": 160,
+      "height": 60,
+      "label": "预算深度",
+      "sublabel": "三槽预算",
+      "flat": true
+    },
+    {
+      "id": "out",
+      "kind": "double_rect",
+      "x": 60,
+      "y": 330,
+      "width": 160,
+      "height": 60,
+      "label": "ContextBundle",
+      "sublabel": "slots+citation+trace",
+      "fill": "#eff6ff",
+      "stroke": "#3b82f6"
+    },
+    {
+      "id": "idx",
+      "kind": "rect",
+      "x": 880,
+      "y": 520,
+      "width": 340,
+      "height": 60,
+      "label": "dense + FTS5 + graph + timeline",
+      "sublabel": "摘要/概览先行 · 原文按需 explore",
+      "fill": "#f3f4f6",
+      "stroke": "#6b7280",
+      "flat": true
+    },
+    {
+      "id": "note",
+      "kind": "document",
+      "x": 60,
+      "y": 430,
+      "width": 300,
+      "height": 60,
+      "label": "EMPTY 是正确答案",
+      "sublabel": "不足→空+原因码 · requiredFacts 待核实 · 0 LLM"
+    }
+  ],
+  "arrows": [
+    {
+      "id": "a_gate_perm",
+      "source": "gate",
+      "target": "perm",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "read"
+    },
+    {
+      "id": "a_perm_recall",
+      "source": "perm",
+      "target": "recall",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "read"
+    },
+    {
+      "id": "a_recall_rrf",
+      "source": "recall",
+      "target": "rrf",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "read"
+    },
+    {
+      "id": "a_rrf_rerank",
+      "source": "rrf",
+      "target": "rerank",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "read"
+    },
+    {
+      "id": "a_rerank_mmr",
+      "source": "rerank",
+      "target": "mmr",
+      "source_port": "left",
+      "target_port": "right",
+      "flow": "read"
+    },
+    {
+      "id": "a_mmr_budget",
+      "source": "mmr",
+      "target": "budget",
+      "source_port": "left",
+      "target_port": "right",
+      "flow": "read"
+    },
+    {
+      "id": "a_budget_out",
+      "source": "budget",
+      "target": "out",
+      "source_port": "left",
+      "target_port": "right",
+      "flow": "read"
+    },
+    {
+      "id": "a_idx_recall",
+      "source": "idx",
+      "target": "recall",
+      "source_port": "top",
+      "target_port": "top",
+      "flow": "data",
+      "dashed": true,
+      "corridor_y": [
+        110
+      ]
+    }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 680,
+  "legend_locked": true,
+  "legend": [
+    {
+      "flow": "read",
+      "label": "供给主路径"
+    },
+    {
+      "flow": "data",
+      "label": "索引供给(虚线)"
+    }
+  ],
+  "footer": "Style 1 · Flat Icon · BlueWhale resolve supply path · 证据源 doc/blog/c4/retrieval.dot",
+  "footer_x": 48,
+  "footer_y": 736,
+  "composition": {
+    "profile": "showcase",
+    "max_bends_per_edge": 3,
+    "max_total_bends": 30,
+    "max_route_stretch": 1.6,
+    "max_bridged_crossings": 0,
+    "min_node_gap": 40,
+    "min_container_gutter": 20,
+    "min_label_clearance": 6,
+    "min_segment_length": 6
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "mode": "architecture",
+  "template_type": "architecture",
+  "style": 1,
+  "quality_profile": "showcase",
+  "text_policy": "strict",
+  "width": 1240,
+  "height": 950,
+  "title": "app · 用例编排 + 内嵌编排器",
+  "subtitle": "三组用例 · 所有写入经 ChangeRequest 治理门 · 系统草稿不能自审",
+  "containers": [
+    {
+      "id": "c_write",
+      "x": 40,
+      "y": 210,
+      "width": 380,
+      "height": 500,
+      "label": "写入构建 · write/build",
+      "stroke": "#16a34a",
+      "fill": "#f0fdf4"
+    },
+    {
+      "id": "c_read",
+      "x": 440,
+      "y": 210,
+      "width": 360,
+      "height": 500,
+      "label": "读取供给 · read/supply"
+    },
+    {
+      "id": "c_loop",
+      "x": 820,
+      "y": 210,
+      "width": 380,
+      "height": 500,
+      "label": "反馈治理萃取 · feedback/govern/distill"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "engine",
+      "kind": "double_rect",
+      "x": 440,
+      "y": 110,
+      "width": 360,
+      "height": 60,
+      "label": "KnowledgeWorkflowEngine",
+      "sublabel": "工作流持久化 · 人审断点暂停/恢复",
+      "fill": "#f3f4f6",
+      "stroke": "#374151"
+    },
+    {
+      "id": "ingest",
+      "kind": "rect",
+      "x": 60,
+      "y": 250,
+      "width": 150,
+      "height": 50,
+      "label": "IngestContext",
+      "sublabel": "接入构建",
+      "flat": true
+    },
+    {
+      "id": "compile",
+      "kind": "rect",
+      "x": 60,
+      "y": 340,
+      "width": 150,
+      "height": 50,
+      "label": "CompileWiki",
+      "sublabel": "编译真源",
+      "flat": true
+    },
+    {
+      "id": "capture",
+      "kind": "rect",
+      "x": 250,
+      "y": 250,
+      "width": 150,
+      "height": 50,
+      "label": "CaptureMemory",
+      "sublabel": "记忆捕获",
+      "flat": true
+    },
+    {
+      "id": "ent",
+      "kind": "rect",
+      "x": 250,
+      "y": 340,
+      "width": 150,
+      "height": 50,
+      "label": "ExtractEntities",
+      "sublabel": "实体消解",
+      "flat": true
+    },
+    {
+      "id": "rel",
+      "kind": "rect",
+      "x": 250,
+      "y": 430,
+      "width": 150,
+      "height": 50,
+      "label": "ExtractRelations",
+      "sublabel": "关系抽取",
+      "flat": true
+    },
+    {
+      "id": "resolve",
+      "kind": "double_rect",
+      "x": 480,
+      "y": 250,
+      "width": 280,
+      "height": 60,
+      "label": "ResolveContext",
+      "sublabel": "供给七步",
+      "fill": "#eff6ff",
+      "stroke": "#3b82f6"
+    },
+    {
+      "id": "byprop",
+      "kind": "rect",
+      "x": 460,
+      "y": 380,
+      "width": 140,
+      "height": 50,
+      "label": "ByProperty",
+      "sublabel": "按属性取规则组",
+      "flat": true
+    },
+    {
+      "id": "eval",
+      "kind": "rect",
+      "x": 640,
+      "y": 380,
+      "width": 140,
+      "height": 50,
+      "label": "EvaluateRules",
+      "sublabel": "SpEL 沙箱",
+      "flat": true
+    },
+    {
+      "id": "fb",
+      "kind": "rect",
+      "x": 860,
+      "y": 246,
+      "width": 300,
+      "height": 40,
+      "label": "RecordFeedback / RecordSignal",
+      "flat": true
+    },
+    {
+      "id": "attr",
+      "kind": "rect",
+      "x": 860,
+      "y": 326,
+      "width": 300,
+      "height": 40,
+      "label": "AttributeSignal",
+      "sublabel": "七码归因",
+      "flat": true
+    },
+    {
+      "id": "distill",
+      "kind": "rect",
+      "x": 860,
+      "y": 406,
+      "width": 300,
+      "height": 40,
+      "label": "Distill",
+      "sublabel": "蒸馏起草 CR",
+      "fill": "#fff7ed",
+      "stroke": "#f97316",
+      "flat": true
+    },
+    {
+      "id": "govern",
+      "kind": "rect",
+      "x": 860,
+      "y": 486,
+      "width": 300,
+      "height": 40,
+      "label": "GovernReview",
+      "sublabel": "人审发布",
+      "fill": "#faf5ff",
+      "stroke": "#8b5cf6",
+      "flat": true
+    },
+    {
+      "id": "reg",
+      "kind": "rect",
+      "x": 860,
+      "y": 566,
+      "width": 300,
+      "height": 40,
+      "label": "Regression",
+      "sublabel": "回归门三层",
+      "flat": true
+    },
+    {
+      "id": "maint",
+      "kind": "rect",
+      "x": 860,
+      "y": 646,
+      "width": 300,
+      "height": 40,
+      "label": "RunMaintenance",
+      "sublabel": "合并/衰减/抽象",
+      "flat": true
+    },
+    {
+      "id": "gate",
+      "kind": "rect",
+      "x": 140,
+      "y": 760,
+      "width": 960,
+      "height": 70,
+      "label": "ChangeRequest 治理门",
+      "sublabel": "DRAFT→IN_REVIEW→APPROVED→REGRESSING→READY→RELEASED · 系统草稿不能自审",
+      "fill": "#f3f4f6",
+      "stroke": "#6b7280",
+      "flat": true
+    }
+  ],
+  "arrows": [
+    {
+      "id": "a_e1_ingest",
+      "source": "engine",
+      "target": "ingest",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "corridor_y": [
+        210
+      ]
+    },
+    {
+      "id": "a_e2_capture",
+      "source": "engine",
+      "target": "capture",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "corridor_y": [
+        218
+      ]
+    },
+    {
+      "id": "a_ingest_compile",
+      "source": "ingest",
+      "target": "compile",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "write"
+    },
+    {
+      "id": "a_capture_ent",
+      "source": "capture",
+      "target": "ent",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "write"
+    },
+    {
+      "id": "a_ent_rel",
+      "source": "ent",
+      "target": "rel",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "write"
+    },
+    {
+      "id": "a_resolve_byprop",
+      "source": "resolve",
+      "target": "byprop",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "read",
+      "corridor_y": [
+        340
+      ]
+    },
+    {
+      "id": "a_resolve_eval",
+      "source": "resolve",
+      "target": "eval",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "read",
+      "corridor_y": [
+        348
+      ]
+    },
+    {
+      "id": "a_fb_attr",
+      "source": "fb",
+      "target": "attr",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "feedback"
+    },
+    {
+      "id": "a_attr_distill",
+      "source": "attr",
+      "target": "distill",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "feedback"
+    },
+    {
+      "id": "a_distill_govern",
+      "source": "distill",
+      "target": "govern",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "write"
+    },
+    {
+      "id": "a_govern_reg",
+      "source": "govern",
+      "target": "reg",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "write"
+    },
+    {
+      "id": "a_ingest_gate",
+      "source": "ingest",
+      "target": "gate",
+      "source_port": "left",
+      "target_port": "left",
+      "flow": "write",
+      "label": "立单",
+      "corridor_x": [
+        25
+      ]
+    },
+    {
+      "id": "a_distill_gate",
+      "source": "distill",
+      "target": "gate",
+      "source_port": "left",
+      "target_port": "top",
+      "flow": "write",
+      "corridor_x": [
+        810
+      ],
+      "corridor_y": [
+        725
+      ]
+    },
+    {
+      "id": "a_maint_gate",
+      "source": "maint",
+      "target": "gate",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "write",
+      "dashed": true,
+      "corridor_y": [
+        725
+      ]
+    },
+    {
+      "id": "a_govern_gate",
+      "source": "govern",
+      "target": "gate",
+      "source_port": "right",
+      "target_port": "right",
+      "flow": "write",
+      "corridor_x": [
+        1190
+      ]
+    }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 870,
+  "legend_locked": true,
+  "legend": [
+    {
+      "flow": "control",
+      "label": "编排 / 调用"
+    },
+    {
+      "flow": "write",
+      "label": "写入 / 治理(虚线=维护)"
+    },
+    {
+      "flow": "read",
+      "label": "读取供给"
+    },
+    {
+      "flow": "feedback",
+      "label": "反馈链路"
+    }
+  ],
+  "footer": "Style 1 · Flat Icon · BlueWhale app component view · 证据源 doc/blog/c4/app.dot",
+  "footer_x": 48,
+  "footer_y": 926,
+  "composition": {
+    "profile": "showcase",
+    "max_bends_per_edge": 3,
+    "max_total_bends": 30,
+    "max_route_stretch": 1.6,
+    "max_bridged_crossings": 0,
+    "min_node_gap": 40,
+    "min_container_gutter": 20,
+    "min_label_clearance": 6,
+    "min_segment_length": 6
+  }
+}

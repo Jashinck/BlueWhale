@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "mode": "architecture",
+  "template_type": "architecture",
+  "style": 1,
+  "quality_profile": "showcase",
+  "text_policy": "strict",
+  "width": 1240,
+  "height": 600,
+  "title": "支撑模块 · 可插拔外围",
+  "subtitle": "全部只依赖 core 端口 · 换 Web 框架/换存储/换模型,内核一行不动",
+  "nodes": [
+    {
+      "id": "ports",
+      "kind": "double_rect",
+      "x": 470,
+      "y": 110,
+      "width": 300,
+      "height": 60,
+      "label": "core ports",
+      "sublabel": "窄端口 · 不泄漏索引细节",
+      "fill": "#f3f4f6",
+      "stroke": "#374151"
+    },
+    {
+      "id": "extract",
+      "kind": "rect",
+      "x": 40,
+      "y": 300,
+      "width": 260,
+      "height": 110,
+      "label": "extract · LLM 适配",
+      "sublabel": "嵌入/Claim/实体/关系/蒸馏",
+      "fill": "#faf5ff",
+      "stroke": "#8b5cf6",
+      "flat": true
+    },
+    {
+      "id": "store",
+      "kind": "rect",
+      "x": 340,
+      "y": 300,
+      "width": 260,
+      "height": 110,
+      "label": "store-sqlite",
+      "sublabel": "事务+乐观锁 · append-only",
+      "fill": "#eff6ff",
+      "stroke": "#3b82f6",
+      "flat": true
+    },
+    {
+      "id": "index",
+      "kind": "rect",
+      "x": 640,
+      "y": 300,
+      "width": 260,
+      "height": 110,
+      "label": "index-adapter",
+      "sublabel": "无原生 hybrid → 应用侧 RRF",
+      "fill": "#eff6ff",
+      "stroke": "#3b82f6",
+      "flat": true
+    },
+    {
+      "id": "proto",
+      "kind": "rect",
+      "x": 940,
+      "y": 300,
+      "width": 260,
+      "height": 110,
+      "label": "interfaces + client",
+      "sublabel": "REST+MCP · 薄 SDK 无 Spring",
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a",
+      "flat": true
+    }
+  ],
+  "arrows": [
+    {
+      "id": "a1_extract",
+      "source": "extract",
+      "target": "ports",
+      "source_port": "top",
+      "target_port": "bottom",
+      "flow": "control",
+      "label": "implements",
+      "corridor_y": [
+        200
+      ]
+    },
+    {
+      "id": "a2_store",
+      "source": "store",
+      "target": "ports",
+      "source_port": "top",
+      "target_port": "bottom",
+      "flow": "control",
+      "label": "implements",
+      "corridor_y": [
+        240
+      ]
+    },
+    {
+      "id": "a3_index",
+      "source": "index",
+      "target": "ports",
+      "source_port": "top",
+      "target_port": "bottom",
+      "flow": "control",
+      "label": "implements",
+      "corridor_y": [
+        240
+      ]
+    },
+    {
+      "id": "a4_proto",
+      "source": "proto",
+      "target": "ports",
+      "source_port": "top",
+      "target_port": "bottom",
+      "flow": "control",
+      "label": "exposes",
+      "corridor_y": [
+        200
+      ]
+    }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 520,
+  "legend_locked": true,
+  "legend": [
+    {
+      "flow": "control",
+      "label": "实现 / 暴露 core 端口"
+    }
+  ],
+  "footer": "Style 1 · Flat Icon · BlueWhale support adapters · 证据源 doc/blog/c4/support.dot",
+  "footer_x": 48,
+  "footer_y": 576,
+  "composition": {
+    "profile": "showcase",
+    "max_bends_per_edge": 3,
+    "max_total_bends": 30,
+    "max_route_stretch": 1.6,
+    "max_bridged_crossings": 0,
+    "min_node_gap": 40,
+    "min_container_gutter": 20,
+    "min_label_clearance": 6,
+    "min_segment_length": 6
+  }
+}

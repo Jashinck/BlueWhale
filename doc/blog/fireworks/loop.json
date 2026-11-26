@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "mode": "flowchart",
+  "template_type": "flowchart",
+  "style": 1,
+  "quality_profile": "showcase",
+  "text_policy": "strict",
+  "width": 1240,
+  "height": 780,
+  "title": "反馈环 · 用→记→炼→晋升→共享",
+  "subtitle": "使用带 releaseId+contentHash 回流 · 归因程序推导判七码 · 人只复核",
+  "nodes": [
+    {
+      "id": "use",
+      "kind": "double_rect",
+      "x": 470,
+      "y": 110,
+      "width": 300,
+      "height": 60,
+      "label": "使用 · 供给 resolve",
+      "sublabel": "带 releaseId+contentHash 回流",
+      "fill": "#eff6ff",
+      "stroke": "#3b82f6"
+    },
+    {
+      "id": "record",
+      "kind": "rect",
+      "x": 880,
+      "y": 250,
+      "width": 300,
+      "height": 60,
+      "label": "反馈回流",
+      "sublabel": "reportSignal · traceId",
+      "fill": "#fff7ed",
+      "stroke": "#f97316",
+      "flat": true
+    },
+    {
+      "id": "attr",
+      "kind": "rect",
+      "x": 880,
+      "y": 450,
+      "width": 300,
+      "height": 60,
+      "label": "归因七码",
+      "sublabel": "程序推导 · 人只复核",
+      "fill": "#fff7ed",
+      "stroke": "#f97316",
+      "flat": true
+    },
+    {
+      "id": "draft",
+      "kind": "rect",
+      "x": 470,
+      "y": 590,
+      "width": 300,
+      "height": 60,
+      "label": "起草 REVISE",
+      "sublabel": "附证据 + 回归用例",
+      "fill": "#faf5ff",
+      "stroke": "#8b5cf6",
+      "flat": true
+    },
+    {
+      "id": "govern",
+      "kind": "rect",
+      "x": 60,
+      "y": 450,
+      "width": 300,
+      "height": 60,
+      "label": "治理闸门",
+      "sublabel": "回归三层 · 人审 · 防振荡",
+      "fill": "#faf5ff",
+      "stroke": "#8b5cf6",
+      "flat": true
+    },
+    {
+      "id": "share",
+      "kind": "rect",
+      "x": 60,
+      "y": 250,
+      "width": 300,
+      "height": 60,
+      "label": "发布共享",
+      "sublabel": "更多人使用",
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a",
+      "flat": true
+    },
+    {
+      "id": "center",
+      "kind": "document",
+      "x": 470,
+      "y": 350,
+      "width": 300,
+      "height": 60,
+      "label": "用→记→炼→晋升→共享",
+      "sublabel": "越用越准,而非越用越脏"
+    },
+    {
+      "id": "noticket",
+      "kind": "rect",
+      "x": 1020,
+      "y": 600,
+      "width": 200,
+      "height": 50,
+      "label": "不立单",
+      "sublabel": "CONSUMER_ERR · WRONG_PICK",
+      "fill": "#f3f4f6",
+      "stroke": "#6b7280",
+      "flat": true
+    }
+  ],
+  "arrows": [
+    {
+      "id": "a_use_record",
+      "source": "use",
+      "target": "record",
+      "source_port": "right",
+      "target_port": "top",
+      "flow": "feedback",
+      "route_points": [
+        [
+          1030,
+          140
+        ]
+      ]
+    },
+    {
+      "id": "a_record_attr",
+      "source": "record",
+      "target": "attr",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "feedback"
+    },
+    {
+      "id": "a_attr_draft",
+      "source": "attr",
+      "target": "draft",
+      "source_port": "bottom",
+      "target_port": "right",
+      "flow": "write",
+      "label": "BAD_CLAIM 立单",
+      "route_points": [
+        [
+          955,
+          620
+        ]
+      ]
+    },
+    {
+      "id": "a_attr_noticket",
+      "source": "attr",
+      "target": "noticket",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "dashed": true,
+      "route_points": [
+        [
+          1105,
+          560
+        ],
+        [
+          1120,
+          560
+        ]
+      ]
+    },
+    {
+      "id": "a_draft_govern",
+      "source": "draft",
+      "target": "govern",
+      "source_port": "left",
+      "target_port": "bottom",
+      "flow": "write",
+      "route_points": [
+        [
+          210,
+          620
+        ]
+      ]
+    },
+    {
+      "id": "a_govern_share",
+      "source": "govern",
+      "target": "share",
+      "source_port": "top",
+      "target_port": "bottom",
+      "flow": "write"
+    },
+    {
+      "id": "a_share_use",
+      "source": "share",
+      "target": "use",
+      "source_port": "top",
+      "target_port": "left",
+      "flow": "control",
+      "route_points": [
+        [
+          210,
+          140
+        ]
+      ]
+    }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 700,
+  "legend_locked": true,
+  "legend": [
+    {
+      "flow": "feedback",
+      "label": "使用反馈回流"
+    },
+    {
+      "flow": "write",
+      "label": "治理 / 发布"
+    },
+    {
+      "flow": "control",
+      "label": "共享再使用(虚线=不立单)"
+    }
+  ],
+  "footer": "Style 1 · Flat Icon · BlueWhale feedback loop · 进化必须可控",
+  "footer_x": 48,
+  "footer_y": 756,
+  "composition": {
+    "profile": "showcase",
+    "max_bends_per_edge": 3,
+    "max_total_bends": 30,
+    "max_route_stretch": 1.6,
+    "max_bridged_crossings": 0,
+    "min_node_gap": 40,
+    "min_container_gutter": 20,
+    "min_label_clearance": 6,
+    "min_segment_length": 6
+  }
+}

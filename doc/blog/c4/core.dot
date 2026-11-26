@@ -1,0 +1,21 @@
+digraph Core {
+  rankdir=TB;
+  graph [fontname="Helvetica", bgcolor="#f7f8fa", pad=0.4, nodesep=0.4, ranksep=0.5, label="core - ContextUnit aggregate & subdomains", labelloc=t, fontsize=15, fontcolor="#1a1c22"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#ffffff", color="#1a1c22", penwidth=1.1, margin="0.16,0.09"];
+  edge [color="#4f5d75", fontsize=9, arrowsize=0.8, penwidth=1.1];
+
+  cu [label="ContextUnit (aggregate root)\nimmutable + explicit evolution", fillcolor="#1a1c22", fontcolor="#ffffff", penwidth=1.4];
+  facets [label="facets: kind / origin / scope / lifecycle\nresolution / economy / lineage\n+ provenance / trust / ownership / edges", fillcolor="#dcebe2", color="#15803d"];
+  subgraph cluster_sub {
+    label="subdomains"; style="rounded"; color="#1a1c22"; bgcolor="#ffffff"; fontsize=10;
+    knowledge [label="knowledge"]; ontology [label="ontology"]; memory [label="memory"]; graph [label="graph"];
+    governance [label="governance\nChangeRequest"]; feedback [label="feedback\nSignal/attribution"]; lifecycle [label="lifecycle\npolicies"];
+  }
+  ports [label="ports: ContextUnitRepository / IndexPort\nEmbeddingPort / WikiStorePort / RuleEvaluator\nEntityRepository / SignalRepository / OntologyPort"];
+  inv [label="invariants: DECLARED needs owner; DISTILLED needs lineage;\nno provenance => quarantine; transition() writes event;\n12 states + 4 time axes; bi-temporal edges", fillcolor="#eef0f2", color="#5a6580"];
+
+  cu -> facets [label="composed"];
+  facets -> knowledge; facets -> ontology; facets -> governance;
+  knowledge -> ports; governance -> ports; feedback -> ports;
+  cu -> inv [style=dashed, label="enforced in ctor"];
+}

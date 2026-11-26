@@ -1,0 +1,58 @@
+digraph BlueWhaleGlobal {
+  rankdir=TB;
+  graph [fontname="Helvetica", bgcolor="#f7f8fa", pad=0.4, nodesep=0.45, ranksep=0.55, label="BlueWhale - Enterprise Context Engineering (Container View)", labelloc=t, fontsize=16, fontcolor="#1a1c22"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#ffffff", color="#1a1c22", penwidth=1.1, margin="0.18,0.10"];
+  edge [color="#4f5d75", fontname="Helvetica", fontsize=9, arrowsize=0.8, penwidth=1.1];
+
+  subgraph cluster_consumers {
+    label="Consumers"; style="rounded"; color="#5a6580"; bgcolor="#eef0f2"; fontname="Helvetica"; fontsize=11; fontcolor="#5a6580";
+    langur [label="Langur\nAgent runtime", fillcolor="#eef0f2"];
+    skylark [label="Skylark\nvoice AI", fillcolor="#eef0f2"];
+    third [label="3rd-party\nAgents", fillcolor="#eef0f2"];
+    admin [label="Admin\nconsole", fillcolor="#eef0f2"];
+  }
+
+  subgraph cluster_proto {
+    label="interfaces - protocol"; style="rounded"; color="#1a1c22"; bgcolor="#ffffff"; fontname="Helvetica"; fontsize=11;
+    rest [label="REST + MCP\n+ admin API"];
+  }
+
+  subgraph cluster_app {
+    label="app - orchestration"; style="rounded"; color="#1a1c22"; bgcolor="#ffffff"; fontname="Helvetica"; fontsize=11;
+    ingest [label="Ingest / Capture\n(build)"];
+    resolve [label="Resolve\n(supply)"];
+    loop [label="Feedback / Distill\nGovern / Maintenance"];
+    engine [label="KnowledgeWorkflowEngine\nhuman-review breakpoint", fillcolor="#e8f2ec", color="#15803d"];
+  }
+
+  subgraph cluster_core {
+    label="core - domain kernel (zero framework)"; style="rounded"; color="#15803d"; bgcolor="#e8f2ec"; fontname="Helvetica"; fontsize=11; fontcolor="#15803d";
+    cu [label="ContextUnit\naggregate + facets", fillcolor="#dcebe2", color="#15803d", penwidth=1.4];
+    subs [label="knowledge / ontology / memory\ngraph / governance / feedback / lifecycle"];
+    ports [label="ports\n(dependency inversion)"];
+  }
+
+  subgraph cluster_adapters {
+    label="adapters (depend on core only)"; style="rounded"; color="#1a1c22"; bgcolor="#ffffff"; fontname="Helvetica"; fontsize=11;
+    store [label="store-sqlite\npersistence"];
+    index [label="index-adapter\n3-way retrieval"];
+    extract [label="extract\nLLM adapters"];
+  }
+
+  subgraph cluster_ext {
+    label="external"; style="rounded"; color="#5a6580"; bgcolor="#eef0f2"; fontname="Helvetica"; fontsize=11; fontcolor="#5a6580";
+    sqlite [label="SQLite + FTS5", fillcolor="#eef0f2"];
+    vector [label="vector index", fillcolor="#eef0f2"];
+    llm [label="LLM matrix", fillcolor="#eef0f2"];
+    wiki [label="Git Wiki\nsource of truth", fillcolor="#eef0f2"];
+  }
+
+  langur -> rest; skylark -> rest; third -> rest; admin -> rest;
+  rest -> ingest; rest -> resolve; rest -> loop;
+  ingest -> engine; engine -> cu;
+  resolve -> cu; loop -> cu;
+  ingest -> subs; resolve -> ports; loop -> subs;
+  cu -> subs; subs -> ports;
+  ports -> store; ports -> index; ports -> extract;
+  store -> sqlite; index -> vector; extract -> llm; ingest -> wiki;
+}

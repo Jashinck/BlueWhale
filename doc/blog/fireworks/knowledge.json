@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "mode": "flowchart",
+  "template_type": "flowchart",
+  "style": 1,
+  "quality_profile": "showcase",
+  "text_policy": "strict",
+  "width": 1240,
+  "height": 760,
+  "title": "知识工程 · 从源到 Wiki 真源",
+  "subtitle": "六步管线 · Wiki(md) 是真源,ContextUnit 与索引是编译产物 · 本体+规则做语义契约",
+  "nodes": [
+    {
+      "id": "conn",
+      "kind": "rect",
+      "x": 60,
+      "y": 140,
+      "width": 160,
+      "height": 60,
+      "label": "Connector SPI",
+      "sublabel": "接入",
+      "flat": true
+    },
+    {
+      "id": "parse",
+      "kind": "rect",
+      "x": 260,
+      "y": 140,
+      "width": 160,
+      "height": 60,
+      "label": "解析归一",
+      "flat": true
+    },
+    {
+      "id": "seg",
+      "kind": "rect",
+      "x": 460,
+      "y": 140,
+      "width": 160,
+      "height": 60,
+      "label": "结构分段",
+      "sublabel": "目录树",
+      "flat": true
+    },
+    {
+      "id": "extract",
+      "kind": "double_rect",
+      "x": 660,
+      "y": 140,
+      "width": 160,
+      "height": 60,
+      "label": "抽取 Claim",
+      "sublabel": "+ 证据等级",
+      "fill": "#dcfce7",
+      "stroke": "#15803d"
+    },
+    {
+      "id": "disamb",
+      "kind": "rect",
+      "x": 860,
+      "y": 140,
+      "width": 160,
+      "height": 60,
+      "label": "消歧归并",
+      "sublabel": "归并已有页",
+      "flat": true
+    },
+    {
+      "id": "reconcile",
+      "kind": "rect",
+      "x": 1060,
+      "y": 140,
+      "width": 160,
+      "height": 60,
+      "label": "冲突调和",
+      "sublabel": "软失效",
+      "flat": true
+    },
+    {
+      "id": "wiki",
+      "kind": "double_rect",
+      "x": 1060,
+      "y": 330,
+      "width": 160,
+      "height": 60,
+      "label": "Wiki(md) 真源",
+      "sublabel": "WikiPatch = md diff",
+      "fill": "#dcfce7",
+      "stroke": "#15803d"
+    },
+    {
+      "id": "compile",
+      "kind": "rect",
+      "x": 860,
+      "y": 330,
+      "width": 160,
+      "height": 60,
+      "label": "CompileWiki",
+      "sublabel": "编译产物",
+      "flat": true
+    },
+    {
+      "id": "idx",
+      "kind": "rect",
+      "x": 660,
+      "y": 330,
+      "width": 160,
+      "height": 60,
+      "label": "三索引",
+      "sublabel": "dense/词法/图",
+      "fill": "#ecfdf5",
+      "stroke": "#10b981",
+      "flat": true
+    },
+    {
+      "id": "onto",
+      "kind": "rect",
+      "x": 380,
+      "y": 520,
+      "width": 380,
+      "height": 70,
+      "label": "本体 TBox + 规则引擎",
+      "sublabel": "binds_property 硬门 · SHACL-lite · 证据四档 · SpEL",
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a",
+      "flat": true
+    }
+  ],
+  "arrows": [
+    {
+      "id": "a_conn_parse",
+      "source": "conn",
+      "target": "parse",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "data"
+    },
+    {
+      "id": "a_parse_seg",
+      "source": "parse",
+      "target": "seg",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "data"
+    },
+    {
+      "id": "a_seg_extract",
+      "source": "seg",
+      "target": "extract",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "data"
+    },
+    {
+      "id": "a_extract_disamb",
+      "source": "extract",
+      "target": "disamb",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "data"
+    },
+    {
+      "id": "a_disamb_reconcile",
+      "source": "disamb",
+      "target": "reconcile",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "data"
+    },
+    {
+      "id": "a_reconcile_wiki",
+      "source": "reconcile",
+      "target": "wiki",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "write",
+      "label": "sourceHash 绑定"
+    },
+    {
+      "id": "a_wiki_compile",
+      "source": "wiki",
+      "target": "compile",
+      "source_port": "left",
+      "target_port": "right",
+      "flow": "write"
+    },
+    {
+      "id": "a_compile_idx",
+      "source": "compile",
+      "target": "idx",
+      "source_port": "left",
+      "target_port": "right",
+      "flow": "write"
+    },
+    {
+      "id": "a_o1_extract",
+      "source": "onto",
+      "target": "extract",
+      "source_port": "top",
+      "target_port": "bottom",
+      "flow": "feedback",
+      "dashed": true,
+      "label": "逐字校验",
+      "corridor_y": [
+        240
+      ]
+    },
+    {
+      "id": "a_o2_compile",
+      "source": "onto",
+      "target": "compile",
+      "source_port": "top",
+      "target_port": "bottom",
+      "flow": "feedback",
+      "dashed": true,
+      "label": "发布硬门",
+      "corridor_y": [
+        430
+      ]
+    }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 680,
+  "legend_locked": true,
+  "legend": [
+    {
+      "flow": "data",
+      "label": "管线数据流"
+    },
+    {
+      "flow": "write",
+      "label": "真源 / 编译"
+    },
+    {
+      "flow": "feedback",
+      "label": "语义契约(虚线=校验/门)"
+    }
+  ],
+  "footer": "Style 1 · Flat Icon · BlueWhale knowledge pipeline · 证据源 doc/blog/c4/knowledge.dot",
+  "footer_x": 48,
+  "footer_y": 736,
+  "composition": {
+    "profile": "showcase",
+    "max_bends_per_edge": 3,
+    "max_total_bends": 30,
+    "max_route_stretch": 1.6,
+    "max_bridged_crossings": 0,
+    "min_node_gap": 40,
+    "min_container_gutter": 20,
+    "min_label_clearance": 6,
+    "min_segment_length": 6
+  }
+}

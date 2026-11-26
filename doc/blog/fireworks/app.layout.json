@@ -1,0 +1,599 @@
+{
+  "canvas": {
+    "height": 950.0,
+    "width": 1240.0
+  },
+  "composition": {
+    "limits": {
+      "max_bends_per_edge": 3,
+      "max_bridged_crossings": 0,
+      "max_route_stretch": 1.6,
+      "max_total_bends": 30,
+      "min_container_gutter": 20.0,
+      "min_label_clearance": 6.0,
+      "min_node_gap": 40.0,
+      "min_segment_length": 6.0,
+      "profile": "showcase"
+    },
+    "metrics": {
+      "bridged_crossings": 0,
+      "max_route_stretch": 1.313,
+      "minimum_container_gutter": 20.0,
+      "minimum_node_gap": 40.0,
+      "shortest_segment": 20.4,
+      "total_bends": 18
+    },
+    "ok": true,
+    "profile": "showcase",
+    "score": 94,
+    "violations": []
+  },
+  "edges": [
+    {
+      "bends": 3,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_e1_ingest",
+      "length": 730.0,
+      "route": [
+        [
+          611.0,
+          170.0
+        ],
+        [
+          611.0,
+          190.4
+        ],
+        [
+          48.0,
+          190.4
+        ],
+        [
+          48.0,
+          250.0
+        ],
+        [
+          135.0,
+          250.0
+        ]
+      ],
+      "route_stretch": 1.313,
+      "source": "engine",
+      "source_port": [
+        611.0,
+        170.0
+      ],
+      "target": "ingest",
+      "target_port": [
+        135.0,
+        250.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_e2_capture",
+      "length": 384.0,
+      "route": [
+        [
+          629.0,
+          170.0
+        ],
+        [
+          629.0,
+          192.0
+        ],
+        [
+          325.0,
+          192.0
+        ],
+        [
+          325.0,
+          250.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "engine",
+      "source_port": [
+        629.0,
+        170.0
+      ],
+      "target": "capture",
+      "target_port": [
+        325.0,
+        250.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_ingest_compile",
+      "length": 40.0,
+      "route": [
+        [
+          135.0,
+          300.0
+        ],
+        [
+          135.0,
+          340.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "ingest",
+      "source_port": [
+        135.0,
+        300.0
+      ],
+      "target": "compile",
+      "target_port": [
+        135.0,
+        340.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_capture_ent",
+      "length": 40.0,
+      "route": [
+        [
+          325.0,
+          300.0
+        ],
+        [
+          325.0,
+          340.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "capture",
+      "source_port": [
+        325.0,
+        300.0
+      ],
+      "target": "ent",
+      "target_port": [
+        325.0,
+        340.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_ent_rel",
+      "length": 40.0,
+      "route": [
+        [
+          325.0,
+          390.0
+        ],
+        [
+          325.0,
+          430.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "ent",
+      "source_port": [
+        325.0,
+        390.0
+      ],
+      "target": "rel",
+      "target_port": [
+        325.0,
+        430.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_resolve_byprop",
+      "length": 151.0,
+      "route": [
+        [
+          611.0,
+          310.0
+        ],
+        [
+          611.0,
+          340.0
+        ],
+        [
+          530.0,
+          340.0
+        ],
+        [
+          530.0,
+          380.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "resolve",
+      "source_port": [
+        611.0,
+        310.0
+      ],
+      "target": "byprop",
+      "target_port": [
+        530.0,
+        380.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_resolve_eval",
+      "length": 151.0,
+      "route": [
+        [
+          629.0,
+          310.0
+        ],
+        [
+          629.0,
+          348.0
+        ],
+        [
+          710.0,
+          348.0
+        ],
+        [
+          710.0,
+          380.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "resolve",
+      "source_port": [
+        629.0,
+        310.0
+      ],
+      "target": "eval",
+      "target_port": [
+        710.0,
+        380.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_fb_attr",
+      "length": 40.0,
+      "route": [
+        [
+          1010.0,
+          286.0
+        ],
+        [
+          1010.0,
+          326.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "fb",
+      "source_port": [
+        1010.0,
+        286.0
+      ],
+      "target": "attr",
+      "target_port": [
+        1010.0,
+        326.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_attr_distill",
+      "length": 40.0,
+      "route": [
+        [
+          1010.0,
+          366.0
+        ],
+        [
+          1010.0,
+          406.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "attr",
+      "source_port": [
+        1010.0,
+        366.0
+      ],
+      "target": "distill",
+      "target_port": [
+        1010.0,
+        406.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_distill_govern",
+      "length": 40.0,
+      "route": [
+        [
+          1010.0,
+          446.0
+        ],
+        [
+          1010.0,
+          486.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "distill",
+      "source_port": [
+        1010.0,
+        446.0
+      ],
+      "target": "govern",
+      "target_port": [
+        1010.0,
+        486.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_govern_reg",
+      "length": 40.0,
+      "route": [
+        [
+          1010.0,
+          526.0
+        ],
+        [
+          1010.0,
+          566.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "govern",
+      "source_port": [
+        1010.0,
+        526.0
+      ],
+      "target": "reg",
+      "target_port": [
+        1010.0,
+        566.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_ingest_gate",
+      "length": 670.0,
+      "route": [
+        [
+          60.0,
+          275.0
+        ],
+        [
+          25.0,
+          275.0
+        ],
+        [
+          25.0,
+          795.0
+        ],
+        [
+          140.0,
+          795.0
+        ]
+      ],
+      "route_stretch": 1.117,
+      "source": "ingest",
+      "source_port": [
+        60.0,
+        275.0
+      ],
+      "target": "gate",
+      "target_port": [
+        140.0,
+        795.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 3,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_distill_gate",
+      "length": 583.0,
+      "route": [
+        [
+          860.0,
+          426.0
+        ],
+        [
+          810.0,
+          426.0
+        ],
+        [
+          810.0,
+          725.0
+        ],
+        [
+          611.0,
+          725.0
+        ],
+        [
+          611.0,
+          760.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "distill",
+      "source_port": [
+        860.0,
+        426.0
+      ],
+      "target": "gate",
+      "target_port": [
+        611.0,
+        760.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_maint_gate",
+      "length": 455.0,
+      "route": [
+        [
+          1010.0,
+          686.0
+        ],
+        [
+          1010.0,
+          739.6
+        ],
+        [
+          629.0,
+          739.6
+        ],
+        [
+          629.0,
+          760.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "maint",
+      "source_port": [
+        1010.0,
+        686.0
+      ],
+      "target": "gate",
+      "target_port": [
+        629.0,
+        760.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_govern_gate",
+      "length": 409.0,
+      "route": [
+        [
+          1160.0,
+          506.0
+        ],
+        [
+          1190.0,
+          506.0
+        ],
+        [
+          1190.0,
+          795.0
+        ],
+        [
+          1100.0,
+          795.0
+        ]
+      ],
+      "route_stretch": 1.172,
+      "source": "govern",
+      "source_port": [
+        1160.0,
+        506.0
+      ],
+      "target": "gate",
+      "target_port": [
+        1100.0,
+        795.0
+      ],
+      "waypoints": []
+    }
+  ],
+  "input_schema": "v1",
+  "issues": [],
+  "mode": "architecture",
+  "ok": true,
+  "palette": {
+    "below_target": [],
+    "minimum_target": 4.5,
+    "ratios": {
+      "section_sub_fill": 4.76,
+      "text_muted": 4.76,
+      "text_primary": 17.74,
+      "text_secondary": 4.83
+    },
+    "scope": "default opaque canvas text tokens; not a full rendered accessibility audit",
+    "unsupported_tokens": []
+  },
+  "placements": {
+    "legend": {
+      "actual": [
+        48.0,
+        870.0
+      ],
+      "bounds": [
+        38.0,
+        856.0,
+        604.08,
+        902.0
+      ],
+      "moved": false,
+      "requested": [
+        48.0,
+        870.0
+      ]
+    }
+  },
+  "schema_version": 1,
+  "semantics": {
+    "details": {},
+    "ok": true,
+    "profile": "generic",
+    "style": 1,
+    "visual_theme": "Flat Icon"
+  },
+  "style": {
+    "id": 1,
+    "name": "Flat Icon"
+  },
+  "summary": {
+    "bridged_crossings": 0,
+    "edges": 15,
+    "nodes": 16
+  },
+  "text_metrics": "heuristic-v1",
+  "typography": {
+    "complete_text": true,
+    "hint": null,
+    "metrics": "heuristic widths; inspect the actual rendered font",
+    "truncated": []
+  }
+}

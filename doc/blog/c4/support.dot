@@ -1,0 +1,17 @@
+digraph Support {
+  rankdir=TB;
+  graph [fontname="Helvetica", bgcolor="#f7f8fa", pad=0.4, nodesep=0.5, ranksep=0.5, label="support adapters - pluggable periphery (depend on core ports only)", labelloc=t, fontsize=15, fontcolor="#1a1c22"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#ffffff", color="#1a1c22", penwidth=1.1, margin="0.18,0.10"];
+  edge [color="#4f5d75", fontsize=9, arrowsize=0.8, penwidth=1.1];
+
+  ports [label="core ports", fillcolor="#1a1c22", fontcolor="#ffffff"];
+  extract [label="extract\nOpenAI-compat: embed / claim /\nentity / relation / distill\nkey via env, fallback no-key"];
+  store [label="store-sqlite\nmetadata / events / lineage / CR\n txn + optimistic lock, append-only"];
+  index [label="index-adapter\nIndexPort narrow; dense+FTS5+graph\nclient-side RRF when no native hybrid"];
+  proto [label="interfaces + client\nREST + MCP + admin API\nthin SDK, no Spring", fillcolor="#e8f2ec", color="#15803d"];
+
+  ports -> extract [dir=back, label="implements"];
+  ports -> store [dir=back, label="implements"];
+  ports -> index [dir=back, label="implements"];
+  ports -> proto [dir=back, label="exposes"];
+}

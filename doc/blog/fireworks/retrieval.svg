@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" width="1240" height="760" data-generator="fireworks-tech-graph" data-schema-version="1" data-text-metrics="heuristic-v1" data-style-id="1" data-visual-theme="Flat Icon" data-diagram-type="flowchart" data-motion-scene="" data-semantic-profile="generic" data-semantic-valid="true" data-quality-profile="showcase" data-max-bends-per-edge="3" data-max-total-bends="30" data-max-route-stretch="1.6" data-max-bridged-crossings="0" data-min-node-gap="40.0" data-min-container-gutter="20.0" data-min-label-clearance="6.0" data-min-segment-length="6.0">
+  <defs>
+    <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/>
+    </marker>
+    <marker id="arrowC" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowE" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#f97316"/>
+    </marker>
+    <marker id="arrowF" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ef4444"/>
+    </marker>
+    <marker id="arrowH" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6b7280"/>
+    </marker>
+    <filter id="shadowSoft" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <filter id="shadowGlass" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#020617" flood-opacity="0.28"/>
+    </filter>
+    <style>
+    text { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Microsoft JhengHei', 'SimHei', sans-serif; }
+    .title { font-size: 30px; font-weight: 700; fill: #111827; }
+    .subtitle { font-size: 14px; font-weight: 500; fill: #6b7280; }
+    .section { font-size: 13px; font-weight: 700; fill: #2563eb; letter-spacing: 1.4px; }
+    .section-sub { font-size: 12px; font-weight: 500; fill: #64748b; }
+    .node-title { font-weight: 700; fill: #111827; }
+    .node-sub { font-weight: 500; fill: #6b7280; }
+    .node-type { font-size: 12px; font-weight: 700; fill: #64748b; letter-spacing: 0.08em; }
+    .arrow-label { font-size: 12px; font-weight: 600; fill: #6b7280; }
+    .legend { font-size: 12px; font-weight: 500; fill: #6b7280; }
+    .footnote { font-size: 12px; font-weight: 500; fill: #64748b; }
+    .metric-label { font-size: 8.5px; font-weight: 700; fill: #64748b; text-transform: uppercase; }
+    .metric-value { font-size: 9.5px; font-weight: 700; fill: #111827; }
+    </style>
+  </defs>
+  <rect data-graph-role="background" width="1240.0" height="760.0" fill="#ffffff"/>
+  <text x="620.0" y="56" text-anchor="middle" class="title">读路径 · 供给面七步</text>
+  <text x="620.0" y="82" text-anchor="middle" class="subtitle">权限在召回前生效 · EMPTY 是正确答案 · 默认 0 次 LLM · trace 可回放</text>
+  <path id="a_gate_perm" data-graph-role="edge" data-edge-id="a_gate_perm" data-source="gate" data-target="perm" data-edge-kind="flow" data-topic-id="" data-flow="read" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 220,170 L 260,170" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowC)"/>
+  <path id="a_perm_recall" data-graph-role="edge" data-edge-id="a_perm_recall" data-source="perm" data-target="recall" data-edge-kind="flow" data-topic-id="" data-flow="read" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 420,170 L 460,170" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowC)"/>
+  <path id="a_recall_rrf" data-graph-role="edge" data-edge-id="a_recall_rrf" data-source="recall" data-target="rrf" data-edge-kind="flow" data-topic-id="" data-flow="read" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 620,170 L 660,170" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowC)"/>
+  <path id="a_rrf_rerank" data-graph-role="edge" data-edge-id="a_rrf_rerank" data-source="rrf" data-target="rerank" data-edge-kind="flow" data-topic-id="" data-flow="read" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 740,200 L 740,330" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowC)"/>
+  <path id="a_rerank_mmr" data-graph-role="edge" data-edge-id="a_rerank_mmr" data-source="rerank" data-target="mmr" data-edge-kind="flow" data-topic-id="" data-flow="read" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 660,360 L 620,360" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowC)"/>
+  <path id="a_mmr_budget" data-graph-role="edge" data-edge-id="a_mmr_budget" data-source="mmr" data-target="budget" data-edge-kind="flow" data-topic-id="" data-flow="read" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 460,360 L 420,360" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowC)"/>
+  <path id="a_budget_out" data-graph-role="edge" data-edge-id="a_budget_out" data-source="budget" data-target="out" data-edge-kind="flow" data-topic-id="" data-flow="read" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 260,360 L 220,360" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowC)"/>
+  <path id="a_idx_recall" data-graph-role="edge" data-edge-id="a_idx_recall" data-source="idx" data-target="recall" data-edge-kind="flow" data-topic-id="" data-flow="data" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="2" data-route-stretch="1.067" data-bridges="" d="M 1050,520 L 1050,110 L 540,110 L 540,140" fill="none" stroke="#f97316" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowE)" stroke-dasharray="6,4"/>
+  <g id="node-gate" data-graph-role="node" data-node-id="gate" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="60,140,220,200">
+  <rect x="60.0" y="140.0" width="160.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1.8"/>
+  <text data-text-role="title" data-full-text="意图门控" data-text-max-width="136.0" x="140.0" y="170.0" text-anchor="middle" class="node-title" font-size="18">意图门控</text>
+  </g>
+  <g id="node-perm" data-graph-role="node" data-node-id="perm" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="260,140,420,200">
+  <rect x="260.0" y="140.0" width="160.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1.8"/>
+  <text data-text-role="title" data-full-text="权限裁剪" data-text-max-width="136.0" x="340.0" y="170.0" text-anchor="middle" class="node-title" font-size="18">权限裁剪</text>
+  <text data-text-role="subtitle" data-full-text="召回前生效" data-text-max-width="136.0" x="340.0" y="192.0" text-anchor="middle" class="node-sub" font-size="12">召回前生效</text>
+  </g>
+  <g id="node-recall" data-graph-role="node" data-node-id="recall" data-semantic-role="double_rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="460,140,620,200">
+  <rect x="460.0" y="140.0" width="160.0" height="60.0" rx="10.0" fill="#dcfce7" stroke="#15803d" stroke-width="2.0" filter="url(#shadowSoft)"/>
+  <rect x="466.0" y="146.0" width="148.0" height="48.0" rx="7.0" fill="none" stroke="#15803d" stroke-width="1.2" opacity="0.65"/>
+  <text data-text-role="title" data-full-text="多路召回" data-text-max-width="128.0" x="540.0" y="170.0" text-anchor="middle" class="node-title" font-size="18">多路召回</text>
+  </g>
+  <g id="node-rrf" data-graph-role="node" data-node-id="rrf" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="660,140,820,200">
+  <rect x="660.0" y="140.0" width="160.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1.8"/>
+  <text data-text-role="title" data-full-text="RRF 融合" data-text-max-width="136.0" x="740.0" y="170.0" text-anchor="middle" class="node-title" font-size="18">RRF 融合</text>
+  </g>
+  <g id="node-rerank" data-graph-role="node" data-node-id="rerank" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="660,330,820,390">
+  <rect x="660.0" y="330.0" width="160.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1.8"/>
+  <text data-text-role="title" data-full-text="状态重排" data-text-max-width="136.0" x="740.0" y="360.0" text-anchor="middle" class="node-title" font-size="18">状态重排</text>
+  </g>
+  <g id="node-mmr" data-graph-role="node" data-node-id="mmr" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="460,330,620,390">
+  <rect x="460.0" y="330.0" width="160.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1.8"/>
+  <text data-text-role="title" data-full-text="MMR 去冗" data-text-max-width="136.0" x="540.0" y="360.0" text-anchor="middle" class="node-title" font-size="18">MMR 去冗</text>
+  </g>
+  <g id="node-budget" data-graph-role="node" data-node-id="budget" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="260,330,420,390">
+  <rect x="260.0" y="330.0" width="160.0" height="60.0" rx="10.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1.8"/>
+  <text data-text-role="title" data-full-text="预算深度" data-text-max-width="136.0" x="340.0" y="360.0" text-anchor="middle" class="node-title" font-size="18">预算深度</text>
+  <text data-text-role="subtitle" data-full-text="三槽预算" data-text-max-width="136.0" x="340.0" y="382.0" text-anchor="middle" class="node-sub" font-size="12">三槽预算</text>
+  </g>
+  <g id="node-out" data-graph-role="node" data-node-id="out" data-semantic-role="double_rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="60,330,220,390">
+  <rect x="60.0" y="330.0" width="160.0" height="60.0" rx="10.0" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.0" filter="url(#shadowSoft)"/>
+  <rect x="66.0" y="336.0" width="148.0" height="48.0" rx="7.0" fill="none" stroke="#3b82f6" stroke-width="1.2" opacity="0.65"/>
+  <text data-text-role="title" data-full-text="ContextBundle" data-text-max-width="128.0" x="140.0" y="360.0" text-anchor="middle" class="node-title" font-size="16.28">ContextBundle</text>
+  <text data-text-role="subtitle" data-full-text="slots+citation+trace" data-text-max-width="128.0" x="140.0" y="382.0" text-anchor="middle" class="node-sub" font-size="10.95">slots+citation+trace</text>
+  </g>
+  <g id="node-idx" data-graph-role="node" data-node-id="idx" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="880,520,1220,580">
+  <rect x="880.0" y="520.0" width="340.0" height="60.0" rx="10.0" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.8"/>
+  <text data-text-role="title" data-full-text="dense + FTS5 + graph + timeline" data-text-max-width="316.0" x="1050.0" y="550.0" text-anchor="middle" class="node-title" font-size="18">dense + FTS5 + graph + timeline</text>
+  <text data-text-role="subtitle" data-full-text="摘要/概览先行 · 原文按需 explore" data-text-max-width="316.0" x="1050.0" y="572.0" text-anchor="middle" class="node-sub" font-size="12">摘要/概览先行 · 原文按需 explore</text>
+  </g>
+  <g id="node-note" data-graph-role="node" data-node-id="note" data-semantic-role="document" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="60,430,360,490">
+  <path d="M 60.0 430.0 L 346.8 430.0 L 360.0 443.2 L 360.0 490.0 L 60.0 490.0 Z" fill="#ffffff" stroke="#d1d5db" stroke-width="2.0" filter="url(#shadowSoft)"/>
+  <path d="M 346.8 430.0 L 346.8 443.2 L 360.0 443.2" fill="none" stroke="#d1d5db" stroke-width="2.0"/>
+  <line x1="78.0" y1="456.0" x2="332.0" y2="456.0" stroke="#c4b5fd" stroke-width="1.2"/>
+  <line x1="78.0" y1="470.0" x2="332.0" y2="470.0" stroke="#c4b5fd" stroke-width="1.2"/>
+  <line x1="78.0" y1="484.0" x2="332.0" y2="484.0" stroke="#c4b5fd" stroke-width="1.2"/>
+  <line x1="78.0" y1="498.0" x2="332.0" y2="498.0" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text data-text-role="title" data-full-text="EMPTY 是正确答案" data-text-max-width="276.0" x="210.0" y="516.0" text-anchor="middle" class="node-title" font-size="18">EMPTY 是正确答案</text>
+  <text data-text-role="subtitle" data-full-text="不足→空+原因码 · requiredFacts 待核实 · 0 LLM" data-text-max-width="276.0" x="210.0" y="534.0" text-anchor="middle" class="node-sub" font-size="10.95">不足→空+原因码 · requiredFacts 待核实 · 0 LLM</text>
+  </g>
+  <g id="legend" data-graph-role="legend">
+    <rect id="legend-zone" data-graph-role="reserved" data-reserved-kind="legend" x="38" y="666" width="283.92" height="46" rx="10" fill="none" stroke="none"/>
+    <line data-graph-role="decoration" x1="48.0" y1="680.0" x2="78.0" y2="680.0" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrowC)"/>
+    <text data-graph-role="decoration" x="88.0" y="684.0" class="legend">供给主路径</text>
+    <line data-graph-role="decoration" x1="176.0" y1="680.0" x2="206.0" y2="680.0" stroke="#f97316" stroke-width="2.4" marker-end="url(#arrowE)"/>
+    <text data-graph-role="decoration" x="216.0" y="684.0" class="legend">索引供给(虚线)</text>
+  </g>
+  <g id="footer" data-graph-role="reserved" data-graph-bounds="48,724,629,740">
+  <text x="48.0" y="736.0" class="footnote">Style 1 · Flat Icon · BlueWhale resolve supply path · 证据源 doc/blog/c4/retrieval.dot</text>
+  </g>
+</svg>

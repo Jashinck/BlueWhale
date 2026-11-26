@@ -1,0 +1,30 @@
+digraph App {
+  rankdir=TB;
+  graph [fontname="Helvetica", bgcolor="#f7f8fa", pad=0.4, nodesep=0.4, ranksep=0.5, label="app - use-case orchestration + embedded workflow engine", labelloc=t, fontsize=15, fontcolor="#1a1c22"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#ffffff", color="#1a1c22", penwidth=1.1, margin="0.16,0.09"];
+  edge [color="#4f5d75", fontsize=9, arrowsize=0.8, penwidth=1.1];
+
+  engine [label="KnowledgeWorkflowEngine\nworkflow persisted + human-review pause/resume", fillcolor="#1a1c22", fontcolor="#ffffff"];
+  subgraph cluster_write {
+    label="write / build"; style="rounded"; color="#15803d"; bgcolor="#e8f2ec"; fontsize=10; fontcolor="#15803d";
+    ingest [label="IngestContext"]; capture [label="CaptureMemory"]; compile [label="CompileWiki"];
+    ent [label="ExtractEntities\n(resolution)"]; rel [label="ExtractRelations"];
+  }
+  subgraph cluster_read {
+    label="read / supply"; style="rounded"; color="#1a1c22"; bgcolor="#ffffff"; fontsize=10;
+    resolve [label="ResolveContext\n7-step"]; byprop [label="ResolveByProperty"]; eval [label="EvaluateRules\nSpEL"];
+  }
+  subgraph cluster_loop {
+    label="feedback / govern / distill"; style="rounded"; color="#1a1c22"; bgcolor="#ffffff"; fontsize=10;
+    fb [label="RecordFeedback\nRecordSignal"]; attr [label="AttributeSignal\n7-code tree"]; distill [label="Distill\ndraft CR"];
+    govern [label="GovernReview\nrelease"]; maint [label="RunMaintenance\nconsolidate/decay/abstract"]; reg [label="Regression\ngate"];
+  }
+  gate [label="ChangeRequest gate: DRAFT->IN_REVIEW->APPROVED->REGRESSING->READY->RELEASED\nsystem drafts cannot self-approve; ChangeApplier ADD/REVISE/DEPRECATE", fillcolor="#eef0f2", color="#5a6580"];
+
+  engine -> ingest; engine -> capture;
+  ingest -> compile; capture -> ent; ent -> rel;
+  resolve -> byprop; resolve -> eval;
+  fb -> attr; attr -> distill; distill -> govern; govern -> reg;
+  ingest -> gate; distill -> gate; govern -> gate;
+  maint -> gate [style=dashed];
+}

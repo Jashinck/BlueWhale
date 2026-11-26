@@ -1,0 +1,19 @@
+digraph Retrieval {
+  rankdir=LR;
+  graph [fontname="Helvetica", bgcolor="#f7f8fa", pad=0.4, nodesep=0.35, ranksep=0.45, label="resolve - 7-step supply path + 3-way retrieval", labelloc=t, fontsize=15, fontcolor="#1a1c22"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#ffffff", color="#1a1c22", penwidth=1.1, margin="0.14,0.08"];
+  edge [color="#4f5d75", fontsize=9, arrowsize=0.8, penwidth=1.1];
+
+  gate [label="intent gate"];
+  perm [label="permission\npre-recall"];
+  recall [label="multi-way recall", fillcolor="#dcebe2", color="#15803d"];
+  rrf [label="RRF fusion"];
+  rerank [label="state rerank"];
+  mmr [label="MMR dedupe"];
+  budget [label="budget + depth\nCORE/ON_DEMAND"];
+  idx [label="dense + FTS5\n+ graph + timeline", fillcolor="#eef0f2", color="#5a6580"];
+  out [label="ContextBundle\nslots + citation(unit@hash#anchor)\n+ provenance + trace + requiredFacts\nEMPTY+reason is a valid answer; 0 LLM default", fillcolor="#1a1c22", fontcolor="#ffffff"];
+
+  gate -> perm -> recall -> rrf -> rerank -> mmr -> budget -> out;
+  idx -> recall [style=dashed];
+}

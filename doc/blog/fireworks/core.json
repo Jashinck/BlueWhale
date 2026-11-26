@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "mode": "architecture",
+  "template_type": "architecture",
+  "style": 1,
+  "quality_profile": "showcase",
+  "text_policy": "strict",
+  "width": 1240,
+  "height": 880,
+  "title": "core · 一个聚合根,装下知识和记忆",
+  "subtitle": "ContextUnit + facets 分流治理 · 子域与端口收敛 · 不变量写进构造器",
+  "containers": [
+    {
+      "id": "c_sub",
+      "x": 40,
+      "y": 330,
+      "width": 1160,
+      "height": 220,
+      "label": "子域 · 收敛到 ContextUnit"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cu",
+      "kind": "double_rect",
+      "x": 470,
+      "y": 110,
+      "width": 300,
+      "height": 60,
+      "label": "ContextUnit",
+      "sublabel": "聚合根 · 不可变 + 显式进化",
+      "fill": "#dcfce7",
+      "stroke": "#15803d"
+    },
+    {
+      "id": "facets",
+      "kind": "double_rect",
+      "x": 420,
+      "y": 220,
+      "width": 400,
+      "height": 60,
+      "label": "facets 分流治理",
+      "sublabel": "kind/origin/scope/lifecycle/resolution/economy/lineage",
+      "fill": "#dcfce7",
+      "stroke": "#15803d"
+    },
+    {
+      "id": "knowledge",
+      "kind": "rect",
+      "x": 60,
+      "y": 366,
+      "width": 250,
+      "height": 50,
+      "label": "knowledge",
+      "sublabel": "知识工程",
+      "fill": "#eff6ff",
+      "stroke": "#3b82f6",
+      "flat": true
+    },
+    {
+      "id": "ontology",
+      "kind": "rect",
+      "x": 350,
+      "y": 366,
+      "width": 250,
+      "height": 50,
+      "label": "ontology",
+      "sublabel": "本体 TBox",
+      "fill": "#eff6ff",
+      "stroke": "#3b82f6",
+      "flat": true
+    },
+    {
+      "id": "memory",
+      "kind": "rect",
+      "x": 640,
+      "y": 366,
+      "width": 250,
+      "height": 50,
+      "label": "memory",
+      "sublabel": "记忆工程",
+      "fill": "#fff7ed",
+      "stroke": "#f97316",
+      "flat": true
+    },
+    {
+      "id": "graph",
+      "kind": "rect",
+      "x": 930,
+      "y": 366,
+      "width": 250,
+      "height": 50,
+      "label": "graph",
+      "sublabel": "图 · 血缘",
+      "fill": "#eff6ff",
+      "stroke": "#3b82f6",
+      "flat": true
+    },
+    {
+      "id": "governance",
+      "kind": "rect",
+      "x": 240,
+      "y": 456,
+      "width": 250,
+      "height": 50,
+      "label": "governance",
+      "sublabel": "ChangeRequest 治理",
+      "fill": "#faf5ff",
+      "stroke": "#8b5cf6",
+      "flat": true
+    },
+    {
+      "id": "feedback",
+      "kind": "rect",
+      "x": 530,
+      "y": 456,
+      "width": 250,
+      "height": 50,
+      "label": "feedback",
+      "sublabel": "Signal · 归因",
+      "fill": "#faf5ff",
+      "stroke": "#8b5cf6",
+      "flat": true
+    },
+    {
+      "id": "lifecycle",
+      "kind": "rect",
+      "x": 820,
+      "y": 456,
+      "width": 250,
+      "height": 50,
+      "label": "lifecycle",
+      "sublabel": "生命周期策略",
+      "fill": "#faf5ff",
+      "stroke": "#8b5cf6",
+      "flat": true
+    },
+    {
+      "id": "ports",
+      "kind": "rect",
+      "x": 240,
+      "y": 600,
+      "width": 760,
+      "height": 60,
+      "label": "ports · 依赖倒置",
+      "sublabel": "ContextUnitRepository·IndexPort·EmbeddingPort·WikiStorePort·RuleEvaluator",
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a",
+      "flat": true
+    },
+    {
+      "id": "inv",
+      "kind": "rect",
+      "x": 240,
+      "y": 710,
+      "width": 760,
+      "height": 60,
+      "label": "不变量写进构造器",
+      "sublabel": "DECLARED 必有 owner · DISTILLED 必有血缘 · 无溯源隔离 · transition() 必写事件",
+      "fill": "#f3f4f6",
+      "stroke": "#6b7280",
+      "flat": true
+    }
+  ],
+  "arrows": [
+    {
+      "id": "a_cu_facets",
+      "source": "cu",
+      "target": "facets",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "label": "composed"
+    },
+    {
+      "id": "a_f1_knowledge",
+      "source": "facets",
+      "target": "knowledge",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "corridor_y": [
+        310
+      ]
+    },
+    {
+      "id": "a_f2_ontology",
+      "source": "facets",
+      "target": "ontology",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "corridor_y": [
+        316
+      ]
+    },
+    {
+      "id": "a_f3_memory",
+      "source": "facets",
+      "target": "memory",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "a_knowledge_ports",
+      "source": "knowledge",
+      "target": "ports",
+      "source_port": "bottom",
+      "target_port": "left",
+      "flow": "control"
+    },
+    {
+      "id": "a_pt1_governance",
+      "source": "governance",
+      "target": "ports",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "a_pt2_feedback",
+      "source": "feedback",
+      "target": "ports",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control"
+    },
+    {
+      "id": "a_cu_inv",
+      "source": "cu",
+      "target": "inv",
+      "source_port": "right",
+      "target_port": "right",
+      "flow": "control",
+      "dashed": true,
+      "label": "构造器强制"
+    }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 800,
+  "legend_locked": true,
+  "legend": [
+    {
+      "flow": "control",
+      "label": "组合 / 依赖(虚线=不变量强制)"
+    }
+  ],
+  "footer": "Style 1 · Flat Icon · BlueWhale core component view · 证据源 doc/blog/c4/core.dot",
+  "footer_x": 48,
+  "footer_y": 856,
+  "composition": {
+    "profile": "showcase",
+    "max_bends_per_edge": 3,
+    "max_total_bends": 30,
+    "max_route_stretch": 1.6,
+    "max_bridged_crossings": 0,
+    "min_node_gap": 40,
+    "min_container_gutter": 20,
+    "min_label_clearance": 6,
+    "min_segment_length": 6
+  }
+}

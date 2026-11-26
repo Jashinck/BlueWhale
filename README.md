@@ -2,6 +2,42 @@
 
 BlueWhale 是 [Skylark](https://github.com/Jashinck/Skylark) 生态中知识与记忆统一的 Context 框架。知识与记忆共用 `ContextUnit` 聚合、生命周期、索引与供给入口，按 origin / scope / 治理强度区分治理方式；提供捕获、解析、反馈、生命周期与知识变更闭环能力。
 
+## 架构
+
+依赖方向自上而下收敛到零框架内核，适配器只依赖 core 端口（ArchUnit 在 CI 强制）。以下为目标架构图，逐模块拆解见 [技术博客](blog-bluewhale.md)。
+
+### 全局：六层收敛到零框架内核
+
+![全局架构](doc/blog/global.png)
+
+### core：一个聚合根，装下知识和记忆
+
+![core 模块](doc/blog/core.png)
+
+### app：用例编排 + 内嵌编排器
+
+![app 模块](doc/blog/app.png)
+
+### 知识工程：从源到 Wiki 真源
+
+![知识工程](doc/blog/knowledge.png)
+
+### 读路径：供给面七步
+
+![读路径](doc/blog/retrieval.png)
+
+### 支撑模块：可插拔外围
+
+![支撑模块](doc/blog/support.png)
+
+### 进化闭环：知识工程 × 记忆工程
+
+![进化闭环](doc/blog/evolution.png)
+
+![反馈环](doc/blog/loop.png)
+
+> 图源：`doc/blog/fireworks/`（JSON，可再生）；拓扑证据：`doc/blog/c4/`（C4 DSL / DOT）。
+
 ## 设计文档
 
 - [总体设计](CONTEXT-FRAMEWORK-DESIGN.md)：模块分工、核心概念、技术决策和实施计划。

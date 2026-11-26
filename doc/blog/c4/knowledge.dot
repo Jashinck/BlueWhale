@@ -1,0 +1,21 @@
+digraph Knowledge {
+  rankdir=LR;
+  graph [fontname="Helvetica", bgcolor="#f7f8fa", pad=0.4, nodesep=0.4, ranksep=0.5, label="knowledge engineering - source to Wiki truth pipeline", labelloc=t, fontsize=15, fontcolor="#1a1c22"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#ffffff", color="#1a1c22", penwidth=1.1, margin="0.16,0.09"];
+  edge [color="#4f5d75", fontsize=9, arrowsize=0.8, penwidth=1.1];
+
+  conn [label="Connector SPI\ningest"];
+  parse [label="parse / normalize"];
+  seg [label="structural segment\n(tree hierarchy)"];
+  extract [label="extract Claim\n+ evidence grade", fillcolor="#dcebe2", color="#15803d"];
+  disamb [label="disambiguate\nmerge to existing page"];
+  reconcile [label="conflict reconcile\nsoft-invalidate"];
+  wiki [label="Wiki (md) = truth\nWikiPatch = md diff\nsourceHash binding", fillcolor="#1a1c22", fontcolor="#ffffff"];
+  compile [label="CompileWiki\ncompiled artifact"];
+  idx [label="3 indexes\ndense/lexical/graph"];
+  onto [label="ontology TBox + rule engine\nbinds_property hard gate / SHACL-lite\nevidence 4 grades / SpEL decidable", fillcolor="#e8f2ec", color="#15803d"];
+
+  conn -> parse -> seg -> extract -> disamb -> reconcile -> wiki -> compile -> idx;
+  onto -> extract [style=dashed, label="verify", dir=back];
+  onto -> compile [style=dashed, label="gate", dir=back];
+}

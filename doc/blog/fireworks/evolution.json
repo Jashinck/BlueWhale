@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "mode": "architecture",
+  "template_type": "architecture",
+  "style": 1,
+  "quality_profile": "showcase",
+  "text_policy": "strict",
+  "width": 1240,
+  "height": 760,
+  "title": "进化闭环 · 知识工程 × 记忆工程",
+  "subtitle": "三条桥互相转化 · 共用 ContextUnit 统一存储 · 系统越用越准",
+  "containers": [
+    {
+      "id": "c_mem",
+      "x": 40,
+      "y": 120,
+      "width": 480,
+      "height": 380,
+      "label": "记忆工程 · 私有经验",
+      "stroke": "#f97316",
+      "fill": "#fff7ed"
+    },
+    {
+      "id": "c_know",
+      "x": 720,
+      "y": 120,
+      "width": 480,
+      "height": 380,
+      "label": "知识工程 · 共享知识",
+      "stroke": "#16a34a",
+      "fill": "#f0fdf4"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "capture",
+      "kind": "rect",
+      "x": 80,
+      "y": 170,
+      "width": 400,
+      "height": 54,
+      "label": "CaptureMemory 捕获",
+      "sublabel": "OBSERVED 观察经验",
+      "flat": true
+    },
+    {
+      "id": "distill",
+      "kind": "rect",
+      "x": 80,
+      "y": 264,
+      "width": 400,
+      "height": 54,
+      "label": "Distill 蒸馏",
+      "sublabel": "OBSERVED → DISTILLED",
+      "flat": true
+    },
+    {
+      "id": "dunit",
+      "kind": "double_rect",
+      "x": 80,
+      "y": 358,
+      "width": 400,
+      "height": 60,
+      "label": "DISTILLED 单元",
+      "sublabel": "跨 agent 高采纳 · 低纠正",
+      "fill": "#ffedd5",
+      "stroke": "#ea580c"
+    },
+    {
+      "id": "wiki",
+      "kind": "double_rect",
+      "x": 760,
+      "y": 170,
+      "width": 400,
+      "height": 54,
+      "label": "Wiki 真源 · 供给",
+      "sublabel": "编译三索引 · 更多人使用",
+      "fill": "#dcfce7",
+      "stroke": "#15803d"
+    },
+    {
+      "id": "gate",
+      "kind": "rect",
+      "x": 760,
+      "y": 264,
+      "width": 400,
+      "height": 54,
+      "label": "治理闸门",
+      "sublabel": "人审 · 回归三层 · 防振荡",
+      "fill": "#faf5ff",
+      "stroke": "#8b5cf6",
+      "flat": true
+    },
+    {
+      "id": "kunit",
+      "kind": "double_rect",
+      "x": 760,
+      "y": 358,
+      "width": 400,
+      "height": 60,
+      "label": "DECLARED 共享知识",
+      "sublabel": "带 authority 发布 · owner 负责",
+      "fill": "#dcfce7",
+      "stroke": "#15803d"
+    },
+    {
+      "id": "cu",
+      "kind": "double_rect",
+      "x": 420,
+      "y": 560,
+      "width": 400,
+      "height": 70,
+      "label": "ContextUnit 统一存储",
+      "sublabel": "知识 × 记忆同聚合根 · 可互相转化",
+      "fill": "#f3f4f6",
+      "stroke": "#374151"
+    }
+  ],
+  "arrows": [
+    {
+      "id": "a_capture_distill",
+      "source": "capture",
+      "target": "distill",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "write"
+    },
+    {
+      "id": "a_distill_dunit",
+      "source": "distill",
+      "target": "dunit",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "write"
+    },
+    {
+      "id": "a_wiki_gate",
+      "source": "wiki",
+      "target": "gate",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "feedback"
+    },
+    {
+      "id": "a_gate_kunit",
+      "source": "gate",
+      "target": "kunit",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "write"
+    },
+    {
+      "id": "a_bootstrap",
+      "source": "wiki",
+      "target": "capture",
+      "source_port": "left",
+      "target_port": "right",
+      "flow": "data",
+      "label": "冷启动 BOOTSTRAP · 实体挂载"
+    },
+    {
+      "id": "a_demotion",
+      "source": "gate",
+      "target": "distill",
+      "source_port": "left",
+      "target_port": "right",
+      "flow": "feedback",
+      "label": "降权 DEMOTION · 不直接删"
+    },
+    {
+      "id": "a_promotion",
+      "source": "dunit",
+      "target": "kunit",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "write",
+      "label": "晋升 PROMOTION · 必须人审"
+    },
+    {
+      "id": "a_dunit_cu",
+      "source": "dunit",
+      "target": "cu",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "route_points": [
+        [
+          280,
+          520
+        ],
+        [
+          520,
+          520
+        ]
+      ]
+    },
+    {
+      "id": "a_kunit_cu",
+      "source": "kunit",
+      "target": "cu",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "route_points": [
+        [
+          960,
+          520
+        ],
+        [
+          720,
+          520
+        ]
+      ]
+    }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 680,
+  "legend_locked": true,
+  "legend": [
+    {
+      "flow": "write",
+      "label": "晋升 / 发布"
+    },
+    {
+      "flow": "feedback",
+      "label": "降权 / 纠正"
+    },
+    {
+      "flow": "data",
+      "label": "冷启动挂载"
+    },
+    {
+      "flow": "control",
+      "label": "统一存储"
+    }
+  ],
+  "footer": "Style 1 · Flat Icon · BlueWhale evolution bridges · 主旨:知识×记忆进化闭环",
+  "footer_x": 48,
+  "footer_y": 736,
+  "composition": {
+    "profile": "showcase",
+    "max_bends_per_edge": 3,
+    "max_total_bends": 30,
+    "max_route_stretch": 1.6,
+    "max_bridged_crossings": 0,
+    "min_node_gap": 40,
+    "min_container_gutter": 20,
+    "min_label_clearance": 6,
+    "min_segment_length": 6
+  }
+}

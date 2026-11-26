@@ -1,0 +1,803 @@
+{
+  "canvas": {
+    "height": 1020.0,
+    "width": 1240.0
+  },
+  "composition": {
+    "limits": {
+      "max_bends_per_edge": 3,
+      "max_bridged_crossings": 0,
+      "max_route_stretch": 1.6,
+      "max_total_bends": 40,
+      "min_container_gutter": 20.0,
+      "min_label_clearance": 6.0,
+      "min_node_gap": 40.0,
+      "min_segment_length": 6.0,
+      "profile": "showcase"
+    },
+    "metrics": {
+      "bridged_crossings": 0,
+      "max_route_stretch": 1.178,
+      "minimum_container_gutter": 20.0,
+      "minimum_node_gap": 40.0,
+      "shortest_segment": 8.0,
+      "total_bends": 38
+    },
+    "ok": true,
+    "profile": "showcase",
+    "score": 62,
+    "violations": []
+  },
+  "edges": [
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_c1_langur",
+      "length": 478.0,
+      "route": [
+        [
+          185.0,
+          190.0
+        ],
+        [
+          185.0,
+          218.0
+        ],
+        [
+          593.0,
+          218.0
+        ],
+        [
+          593.0,
+          260.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "langur",
+      "source_port": [
+        185.0,
+        190.0
+      ],
+      "target": "rest",
+      "target_port": [
+        593.0,
+        260.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_c2_skylark",
+      "length": 206.0,
+      "route": [
+        [
+          475.0,
+          190.0
+        ],
+        [
+          475.0,
+          198.0
+        ],
+        [
+          611.0,
+          198.0
+        ],
+        [
+          611.0,
+          260.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "skylark",
+      "source_port": [
+        475.0,
+        190.0
+      ],
+      "target": "rest",
+      "target_port": [
+        611.0,
+        260.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_c3_third",
+      "length": 206.0,
+      "route": [
+        [
+          765.0,
+          190.0
+        ],
+        [
+          765.0,
+          224.0
+        ],
+        [
+          629.0,
+          224.0
+        ],
+        [
+          629.0,
+          260.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "third",
+      "source_port": [
+        765.0,
+        190.0
+      ],
+      "target": "rest",
+      "target_port": [
+        629.0,
+        260.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_c4_admin",
+      "length": 478.0,
+      "route": [
+        [
+          1055.0,
+          190.0
+        ],
+        [
+          1055.0,
+          225.0
+        ],
+        [
+          647.0,
+          225.0
+        ],
+        [
+          647.0,
+          260.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "admin",
+      "source_port": [
+        1055.0,
+        190.0
+      ],
+      "target": "rest",
+      "target_port": [
+        647.0,
+        260.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_r1_ingest",
+      "length": 499.0,
+      "route": [
+        [
+          602.0,
+          310.0
+        ],
+        [
+          602.0,
+          340.0
+        ],
+        [
+          185.0,
+          340.0
+        ],
+        [
+          185.0,
+          392.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "rest",
+      "source_port": [
+        602.0,
+        310.0
+      ],
+      "target": "ingest",
+      "target_port": [
+        185.0,
+        392.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_r2_resolve",
+      "length": 227.0,
+      "route": [
+        [
+          620.0,
+          310.0
+        ],
+        [
+          620.0,
+          348.0
+        ],
+        [
+          475.0,
+          348.0
+        ],
+        [
+          475.0,
+          392.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "rest",
+      "source_port": [
+        620.0,
+        310.0
+      ],
+      "target": "resolve",
+      "target_port": [
+        475.0,
+        392.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_r3_loop",
+      "length": 209.0,
+      "route": [
+        [
+          638.0,
+          310.0
+        ],
+        [
+          638.0,
+          340.0
+        ],
+        [
+          765.0,
+          340.0
+        ],
+        [
+          765.0,
+          392.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "rest",
+      "source_port": [
+        638.0,
+        310.0
+      ],
+      "target": "loop",
+      "target_port": [
+        765.0,
+        392.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 1,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_cu2_engine",
+      "length": 287.0,
+      "route": [
+        [
+          1055.0,
+          448.0
+        ],
+        [
+          1055.0,
+          570.0
+        ],
+        [
+          890.0,
+          570.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "engine",
+      "source_port": [
+        1055.0,
+        448.0
+      ],
+      "target": "cu",
+      "target_port": [
+        890.0,
+        570.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 3,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_ingest_subs",
+      "length": 291.0,
+      "route": [
+        [
+          185.0,
+          448.0
+        ],
+        [
+          185.0,
+          456.0
+        ],
+        [
+          38.0,
+          456.0
+        ],
+        [
+          38.0,
+          570.0
+        ],
+        [
+          60.0,
+          570.0
+        ]
+      ],
+      "route_stretch": 1.178,
+      "source": "ingest",
+      "source_port": [
+        185.0,
+        448.0
+      ],
+      "target": "subs",
+      "target_port": [
+        60.0,
+        570.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_resolve_ports",
+      "length": 238.0,
+      "route": [
+        [
+          475.0,
+          448.0
+        ],
+        [
+          475.0,
+          456.0
+        ],
+        [
+          350.0,
+          456.0
+        ],
+        [
+          350.0,
+          561.0
+        ],
+        [
+          350.0,
+          561.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "resolve",
+      "source_port": [
+        475.0,
+        448.0
+      ],
+      "target": "ports",
+      "target_port": [
+        350.0,
+        561.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_cu1_loop",
+      "length": 247.0,
+      "route": [
+        [
+          765.0,
+          448.0
+        ],
+        [
+          765.0,
+          456.0
+        ],
+        [
+          640.0,
+          456.0
+        ],
+        [
+          640.0,
+          570.0
+        ],
+        [
+          640.0,
+          570.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "loop",
+      "source_port": [
+        765.0,
+        448.0
+      ],
+      "target": "cu",
+      "target_port": [
+        640.0,
+        570.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_subs_ports",
+      "length": 49.0,
+      "route": [
+        [
+          310.0,
+          570.0
+        ],
+        [
+          318.0,
+          570.0
+        ],
+        [
+          318.0,
+          579.0
+        ],
+        [
+          350.0,
+          579.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "subs",
+      "source_port": [
+        310.0,
+        570.0
+      ],
+      "target": "ports",
+      "target_port": [
+        350.0,
+        579.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_p1_store",
+      "length": 319.0,
+      "route": [
+        [
+          230.0,
+          690.0
+        ],
+        [
+          230.0,
+          640.0
+        ],
+        [
+          457.0,
+          640.0
+        ],
+        [
+          457.0,
+          598.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "store",
+      "source_port": [
+        230.0,
+        690.0
+      ],
+      "target": "ports",
+      "target_port": [
+        457.0,
+        598.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_p2_index",
+      "length": 237.0,
+      "route": [
+        [
+          620.0,
+          690.0
+        ],
+        [
+          620.0,
+          650.0
+        ],
+        [
+          475.0,
+          650.0
+        ],
+        [
+          475.0,
+          598.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "index",
+      "source_port": [
+        620.0,
+        690.0
+      ],
+      "target": "ports",
+      "target_port": [
+        475.0,
+        598.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_p3_extract",
+      "length": 609.0,
+      "route": [
+        [
+          1010.0,
+          690.0
+        ],
+        [
+          1010.0,
+          639.0
+        ],
+        [
+          493.0,
+          639.0
+        ],
+        [
+          493.0,
+          598.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "extract",
+      "source_port": [
+        1010.0,
+        690.0
+      ],
+      "target": "ports",
+      "target_port": [
+        493.0,
+        598.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_store_sqlite",
+      "length": 325.0,
+      "route": [
+        [
+          230.0,
+          740.0
+        ],
+        [
+          230.0,
+          770.0
+        ],
+        [
+          475.0,
+          770.0
+        ],
+        [
+          475.0,
+          820.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "store",
+      "source_port": [
+        230.0,
+        740.0
+      ],
+      "target": "sqlite",
+      "target_port": [
+        475.0,
+        820.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_index_vector",
+      "length": 225.0,
+      "route": [
+        [
+          620.0,
+          740.0
+        ],
+        [
+          620.0,
+          770.0
+        ],
+        [
+          765.0,
+          770.0
+        ],
+        [
+          765.0,
+          820.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "index",
+      "source_port": [
+        620.0,
+        740.0
+      ],
+      "target": "vector",
+      "target_port": [
+        765.0,
+        820.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_extract_llm",
+      "length": 125.0,
+      "route": [
+        [
+          1010.0,
+          740.0
+        ],
+        [
+          1010.0,
+          770.0
+        ],
+        [
+          1055.0,
+          770.0
+        ],
+        [
+          1055.0,
+          820.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "extract",
+      "source_port": [
+        1010.0,
+        740.0
+      ],
+      "target": "llm",
+      "target_port": [
+        1055.0,
+        820.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "a_ingest_wiki",
+      "length": 495.0,
+      "route": [
+        [
+          60.0,
+          420.0
+        ],
+        [
+          25.0,
+          420.0
+        ],
+        [
+          25.0,
+          845.0
+        ],
+        [
+          60.0,
+          845.0
+        ]
+      ],
+      "route_stretch": 1.165,
+      "source": "ingest",
+      "source_port": [
+        60.0,
+        420.0
+      ],
+      "target": "wiki",
+      "target_port": [
+        60.0,
+        845.0
+      ],
+      "waypoints": []
+    }
+  ],
+  "input_schema": "v1",
+  "issues": [],
+  "mode": "architecture",
+  "ok": true,
+  "palette": {
+    "below_target": [],
+    "minimum_target": 4.5,
+    "ratios": {
+      "section_sub_fill": 4.76,
+      "text_muted": 4.76,
+      "text_primary": 17.74,
+      "text_secondary": 4.83
+    },
+    "scope": "default opaque canvas text tokens; not a full rendered accessibility audit",
+    "unsupported_tokens": []
+  },
+  "placements": {
+    "legend": {
+      "actual": [
+        48.0,
+        940.0
+      ],
+      "bounds": [
+        38.0,
+        926.0,
+        574.8,
+        972.0
+      ],
+      "moved": false,
+      "requested": [
+        48.0,
+        940.0
+      ]
+    }
+  },
+  "schema_version": 1,
+  "semantics": {
+    "details": {},
+    "ok": true,
+    "profile": "generic",
+    "style": 1,
+    "visual_theme": "Flat Icon"
+  },
+  "style": {
+    "id": 1,
+    "name": "Flat Icon"
+  },
+  "summary": {
+    "bridged_crossings": 0,
+    "edges": 19,
+    "nodes": 19
+  },
+  "text_metrics": "heuristic-v1",
+  "typography": {
+    "complete_text": true,
+    "hint": null,
+    "metrics": "heuristic widths; inspect the actual rendered font",
+    "truncated": []
+  }
+}
