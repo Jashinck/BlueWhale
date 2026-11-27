@@ -9,7 +9,7 @@
 ```bash
 SKILL_ROOT=~/.qoder/skills/fireworks-tech-graph
 D="$(cd "$(dirname "$0")" && pwd)"
-for n in global core app support evolution; do
+for n in global core app support evolution case; do
   python3 "$SKILL_ROOT/scripts/fireworks.py" validate architecture "$D/$n.json"
   python3 "$SKILL_ROOT/scripts/fireworks.py" render architecture "$D/$n.json" "$D/$n.svg" --report "$D/$n.layout.json"
   python3 "$SKILL_ROOT/scripts/fireworks.py" check "$D/$n.svg"
@@ -24,7 +24,7 @@ npm install --prefix /tmp/fireworks-puppeteer --registry=https://registry.npmjs.
   --ignore-scripts --no-save --package-lock=false puppeteer-core@25.3.0
 NODE_PATH=/tmp/fireworks-puppeteer/node_modules node "$SKILL_ROOT/scripts/svg2png.js" "$D"
 # 发布到博客
-for n in global core app knowledge retrieval support evolution loop; do
+for n in global core app knowledge retrieval support evolution loop case; do
   cp "$D/$n.png" "$D/../$n.png"; cp "$D/$n.svg" "$D/../$n.svg"
 done
 ```

@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "mode": "architecture",
+  "template_type": "architecture",
+  "style": 1,
+  "quality_profile": "showcase",
+  "text_policy": "strict",
+  "width": 1240,
+  "height": 840,
+  "title": "案例 · 电商交易撮合:供给面 × 进化面",
+  "subtitle": "每一单走供给七步,每一次纠正走治理闸门,经验蒸馏晋升为共享知识",
+  "composition": {
+    "profile": "showcase",
+    "max_bends_per_edge": 3,
+    "max_total_bends": 40,
+    "max_route_stretch": 1.6,
+    "max_bridged_crossings": 0,
+    "min_node_gap": 40,
+    "min_container_gutter": 20,
+    "min_label_clearance": 6,
+    "min_segment_length": 6
+  },
+  "containers": [
+    {
+      "id": "c_supply",
+      "x": 40,
+      "y": 120,
+      "width": 440,
+      "height": 460,
+      "label": "供给面 · 每一单",
+      "stroke": "#3b82f6",
+      "fill": "#eff6ff"
+    },
+    {
+      "id": "c_evo",
+      "x": 760,
+      "y": 120,
+      "width": 440,
+      "height": 460,
+      "label": "进化面 · 每一次纠正",
+      "stroke": "#8b5cf6",
+      "fill": "#faf5ff"
+    },
+    {
+      "id": "c_mem",
+      "x": 40,
+      "y": 590,
+      "width": 1160,
+      "height": 110,
+      "label": "记忆工程 · 经验沉淀",
+      "stroke": "#f97316",
+      "fill": "#fff7ed"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "demand",
+      "kind": "rect",
+      "x": 80,
+      "y": 150,
+      "width": 360,
+      "height": 60,
+      "label": "买家需求",
+      "sublabel": "六千内 · 通勤 · 轻 · 明天要到",
+      "fill": "#ffffff",
+      "stroke": "#3b82f6",
+      "flat": true
+    },
+    {
+      "id": "resolve",
+      "kind": "double_rect",
+      "x": 80,
+      "y": 260,
+      "width": 360,
+      "height": 60,
+      "label": "resolve 供给七步",
+      "sublabel": "四路召回 · RRF · 状态重排 · 预算三槽",
+      "fill": "#dbeafe",
+      "stroke": "#2563eb"
+    },
+    {
+      "id": "bundle",
+      "kind": "rect",
+      "x": 80,
+      "y": 370,
+      "width": 360,
+      "height": 60,
+      "label": "撮合方案 ContextBundle",
+      "sublabel": "候选 + 理由 + 约束 · citation 可回放",
+      "fill": "#ffffff",
+      "stroke": "#3b82f6",
+      "flat": true
+    },
+    {
+      "id": "deal",
+      "kind": "rect",
+      "x": 80,
+      "y": 480,
+      "width": 360,
+      "height": 60,
+      "label": "成交 / 纠正",
+      "sublabel": "买家:承诺次日达,实际三天",
+      "fill": "#ffffff",
+      "stroke": "#3b82f6",
+      "flat": true
+    },
+    {
+      "id": "onto",
+      "kind": "rect",
+      "x": 500,
+      "y": 150,
+      "width": 240,
+      "height": 60,
+      "label": "本体 + 规则",
+      "sublabel": "budget_gate · 次日达 binds_property",
+      "fill": "#f0fdf4",
+      "stroke": "#16a34a",
+      "flat": true
+    },
+    {
+      "id": "empty",
+      "kind": "rect",
+      "x": 500,
+      "y": 370,
+      "width": 240,
+      "height": 50,
+      "label": "EMPTY + 原因码",
+      "sublabel": "库存待核实 · 不凑数",
+      "fill": "#f3f4f6",
+      "stroke": "#6b7280",
+      "flat": true
+    },
+    {
+      "id": "wiki",
+      "kind": "double_rect",
+      "x": 800,
+      "y": 150,
+      "width": 360,
+      "height": 60,
+      "label": "Wiki 真源 · 新哈希发布",
+      "sublabel": "商家页 / 类目手册 · sourceHash 漂移检测",
+      "fill": "#dcfce7",
+      "stroke": "#15803d"
+    },
+    {
+      "id": "gate2",
+      "kind": "rect",
+      "x": 800,
+      "y": 260,
+      "width": 360,
+      "height": 60,
+      "label": "治理闸门",
+      "sublabel": "三层回归 · 人审 · 防振荡 / CANARY",
+      "fill": "#ffffff",
+      "stroke": "#8b5cf6",
+      "flat": true
+    },
+    {
+      "id": "revise",
+      "kind": "rect",
+      "x": 800,
+      "y": 370,
+      "width": 360,
+      "height": 60,
+      "label": "REVISE + 回归用例",
+      "sublabel": "这条 query 不许再命中该 offer",
+      "fill": "#ffffff",
+      "stroke": "#8b5cf6",
+      "flat": true
+    },
+    {
+      "id": "attribute",
+      "kind": "rect",
+      "x": 800,
+      "y": 480,
+      "width": 360,
+      "height": 60,
+      "label": "归因七码",
+      "sublabel": "BAD_CLAIM / STALE / CONSUMER_ERR 不立单",
+      "fill": "#ffffff",
+      "stroke": "#8b5cf6",
+      "flat": true
+    },
+    {
+      "id": "corr",
+      "kind": "rect",
+      "x": 80,
+      "y": 620,
+      "width": 360,
+      "height": 60,
+      "label": "纠正记忆 OBSERVED",
+      "sublabel": "只买自营 · 挂 Merchant 实体",
+      "fill": "#ffffff",
+      "stroke": "#f97316",
+      "flat": true
+    },
+    {
+      "id": "distill",
+      "kind": "rect",
+      "x": 480,
+      "y": 620,
+      "width": 280,
+      "height": 60,
+      "label": "蒸馏 DISTILLED",
+      "sublabel": "跨买家高采纳 · 低纠正",
+      "fill": "#ffffff",
+      "stroke": "#f97316",
+      "flat": true
+    },
+    {
+      "id": "shared",
+      "kind": "double_rect",
+      "x": 800,
+      "y": 620,
+      "width": 360,
+      "height": 60,
+      "label": "晋升人审 → DECLARED",
+      "sublabel": "自营 + 次日达 成为类目默认约束",
+      "fill": "#ffedd5",
+      "stroke": "#ea580c"
+    }
+  ],
+  "arrows": [
+    {
+      "id": "a1_demand_resolve",
+      "source": "demand",
+      "target": "resolve",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "read"
+    },
+    {
+      "id": "a2_resolve_bundle",
+      "source": "resolve",
+      "target": "bundle",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "read"
+    },
+    {
+      "id": "a3_bundle_deal",
+      "source": "bundle",
+      "target": "deal",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "read"
+    },
+    {
+      "id": "a4_deal_attribute",
+      "source": "deal",
+      "target": "attribute",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "feedback",
+      "label": "reportSignal · traceId"
+    },
+    {
+      "id": "a5_attribute_revise",
+      "source": "attribute",
+      "target": "revise",
+      "source_port": "top",
+      "target_port": "bottom",
+      "flow": "write"
+    },
+    {
+      "id": "a6_revise_gate",
+      "source": "revise",
+      "target": "gate2",
+      "source_port": "top",
+      "target_port": "bottom",
+      "flow": "write"
+    },
+    {
+      "id": "a7_gate_wiki",
+      "source": "gate2",
+      "target": "wiki",
+      "source_port": "top",
+      "target_port": "bottom",
+      "flow": "write"
+    },
+    {
+      "id": "a8_wiki_resolve",
+      "source": "wiki",
+      "target": "resolve",
+      "source_port": "left",
+      "target_port": "right",
+      "flow": "read",
+      "label": "新哈希供给",
+      "corridor_x": [
+        700
+      ]
+    },
+    {
+      "id": "a9_onto_wiki",
+      "source": "onto",
+      "target": "wiki",
+      "source_port": "top",
+      "target_port": "top",
+      "flow": "control",
+      "dashed": true,
+      "corridor_y": [
+        130
+      ]
+    },
+    {
+      "id": "b1_onto_resolve",
+      "source": "onto",
+      "target": "resolve",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "dashed": true,
+      "label": "语义契约",
+      "corridor_y": [
+        235
+      ]
+    },
+    {
+      "id": "b2_resolve_empty",
+      "source": "resolve",
+      "target": "empty",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "control",
+      "dashed": true,
+      "corridor_y": [
+        345
+      ]
+    },
+    {
+      "id": "b3_deal_corr",
+      "source": "deal",
+      "target": "corr",
+      "source_port": "bottom",
+      "target_port": "top",
+      "flow": "feedback"
+    },
+    {
+      "id": "b4_corr_distill",
+      "source": "corr",
+      "target": "distill",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "data"
+    },
+    {
+      "id": "b5_distill_shared",
+      "source": "distill",
+      "target": "shared",
+      "source_port": "right",
+      "target_port": "left",
+      "flow": "data"
+    },
+    {
+      "id": "b6_shared_wiki",
+      "source": "shared",
+      "target": "wiki",
+      "source_port": "right",
+      "target_port": "right",
+      "flow": "write",
+      "corridor_x": [
+        1215
+      ]
+    },
+    {
+      "id": "b7_shared_resolve",
+      "source": "shared",
+      "target": "resolve",
+      "source_port": "bottom",
+      "target_port": "left",
+      "flow": "control",
+      "dashed": true,
+      "label": "默认约束",
+      "corridor_x": [
+        25
+      ],
+      "corridor_y": [
+        730,
+        290
+      ]
+    }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 760,
+  "legend_locked": true,
+  "legend": [
+    {
+      "flow": "read",
+      "label": "供给 / 新哈希"
+    },
+    {
+      "flow": "write",
+      "label": "治理 / 发布"
+    },
+    {
+      "flow": "feedback",
+      "label": "纠正回流"
+    },
+    {
+      "flow": "data",
+      "label": "记忆蒸馏"
+    },
+    {
+      "flow": "control",
+      "label": "语义契约(虚线)"
+    }
+  ],
+  "footer": "Style 1 · Flat Icon · BlueWhale 电商交易撮合案例 · 对应博客第八节",
+  "footer_x": 48,
+  "footer_y": 816
+}
